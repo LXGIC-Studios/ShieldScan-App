@@ -1,0 +1,29 @@
+{
+  "expo": {
+    "name": "Shield Scan",
+    "slug": "shield-scan",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "scheme": "shieldscan",
+    "userInterfaceStyle": "dark",
+    "splash": {
+      "backgroundColor": "#0A0F1C"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.lxgic.shieldscan",
+      "requireFullScreen": true
+    },
+    "android": {
+      "package": "com.lxgic.shieldscan",
+      "adaptiveIcon": {
+        "backgroundColor": "#0A0F1C"
+      }
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font"
+    ]
+  }
+}
