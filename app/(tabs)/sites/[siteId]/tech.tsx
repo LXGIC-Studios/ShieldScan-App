@@ -21,18 +21,18 @@ interface TechItem {
 }
 
 const CATEGORY_COLORS: Record<string, string> = {
-  framework: Colors.electricBlue,
-  cms: Colors.hotPink,
-  language: Colors.acidGreen,
-  server: Colors.warningAmber,
+  framework: Colors.primary,
+  cms: Colors.pink,
+  language: Colors.primary,
+  server: Colors.yellow,
   cdn: '#9B59B6',
   analytics: '#95A5A6',
-  javascript_library: Colors.electricBlue,
-  css_framework: Colors.hotPink,
-  database: Colors.warningAmber,
+  javascript_library: Colors.primary,
+  css_framework: Colors.pink,
+  database: Colors.yellow,
   hosting: '#95A5A6',
-  security: Colors.acidGreen,
-  other: Colors.textMuted,
+  security: Colors.primary,
+  other: Colors.mutedForeground,
 };
 
 export default function SiteTechScreen() {
@@ -66,25 +66,25 @@ export default function SiteTechScreen() {
     <ScrollView
       style={styles.container}
       contentContainerStyle={{ paddingTop: insets.top + 16, paddingBottom: insets.bottom + 100, paddingHorizontal: 16 }}
-      refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={Colors.electricBlue} />}
+      refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={Colors.primary} />}
     >
       <TouchableOpacity onPress={() => router.back()} style={styles.backBtn}>
-        <ArrowLeft size={16} color={Colors.electricBlue} />
+        <ArrowLeft size={16} color={Colors.primary} />
         <Text style={styles.backText}>SITE DETAIL</Text>
       </TouchableOpacity>
 
       <Text style={styles.title}>TECH STACK</Text>
 
       {loading ? (
-        <ActivityIndicator color={Colors.electricBlue} size="large" style={{ marginTop: 60 }} />
+        <ActivityIndicator color={Colors.primary} size="large" style={{ marginTop: 60 }} />
       ) : error ? (
         <View style={styles.emptyCard}>
-          <AlertTriangle size={32} color={Colors.danger} />
+          <AlertTriangle size={32} color={Colors.destructive} />
           <Text style={styles.emptyTitle}>LOAD FAILED</Text>
         </View>
       ) : tech.length === 0 ? (
         <View style={styles.emptyCard}>
-          <Cpu size={32} color={Colors.textDisabled} />
+          <Cpu size={32} color={Colors.mutedForeground} />
           <Text style={styles.emptyTitle}>NO TECH DETECTED</Text>
           <Text style={styles.emptySubtitle}>Run a scan to detect the technology stack</Text>
         </View>
@@ -96,12 +96,12 @@ export default function SiteTechScreen() {
               <Text style={styles.statValue}>{tech.length}</Text>
               <Text style={styles.statLabel}>TECHNOLOGIES</Text>
             </View>
-            <View style={[styles.statBox, totalCves > 0 && { borderColor: `${Colors.danger}40` }]}>
-              <Text style={[styles.statValue, totalCves > 0 && { color: Colors.danger }]}>{totalCves}</Text>
+            <View style={[styles.statBox, totalCves > 0 && { borderColor: `${Colors.destructive}40` }]}>
+              <Text style={[styles.statValue, totalCves > 0 && { color: Colors.destructive }]}>{totalCves}</Text>
               <Text style={styles.statLabel}>KNOWN CVES</Text>
             </View>
-            <View style={[styles.statBox, outdatedCount > 0 && { borderColor: `${Colors.warningAmber}40` }]}>
-              <Text style={[styles.statValue, outdatedCount > 0 && { color: Colors.warningAmber }]}>{outdatedCount}</Text>
+            <View style={[styles.statBox, outdatedCount > 0 && { borderColor: `${Colors.yellow}40` }]}>
+              <Text style={[styles.statValue, outdatedCount > 0 && { color: Colors.yellow }]}>{outdatedCount}</Text>
               <Text style={styles.statLabel}>OUTDATED</Text>
             </View>
           </View>
@@ -109,7 +109,7 @@ export default function SiteTechScreen() {
           {/* By category */}
           {categories.map(cat => {
             const items = tech.filter(t => t.category === cat);
-            const catColor = CATEGORY_COLORS[cat] || Colors.textMuted;
+            const catColor = CATEGORY_COLORS[cat] || Colors.mutedForeground;
             return (
               <View key={cat} style={styles.categorySection}>
                 <View style={styles.catHeader}>
@@ -118,7 +118,7 @@ export default function SiteTechScreen() {
                   <Text style={styles.catCount}>{items.length}</Text>
                 </View>
                 {items.map(item => (
-                  <View key={item.id} style={[styles.techCard, item.is_outdated && { borderColor: `${Colors.warningAmber}40` }]}>
+                  <View key={item.id} style={[styles.techCard, item.is_outdated && { borderColor: `${Colors.yellow}40` }]}>
                     <View style={styles.techTop}>
                       <Text style={styles.techName}>{item.name}</Text>
                       {item.is_outdated && (
@@ -136,7 +136,7 @@ export default function SiteTechScreen() {
                       )}
                       {item.cve_count > 0 && (
                         <View style={styles.cveBadge}>
-                          <ShieldAlert size={10} color={Colors.danger} />
+                          <ShieldAlert size={10} color={Colors.destructive} />
                           <Text style={styles.cveText}>{item.cve_count} CVE{item.cve_count > 1 ? 's' : ''}</Text>
                         </View>
                       )}
@@ -163,55 +163,55 @@ export default function SiteTechScreen() {
 const mono = Platform.OS === 'ios' ? 'Menlo' : 'monospace';
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: Colors.backgroundDark },
+  container: { flex: 1, backgroundColor: Colors.background },
   backBtn: { flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 16 },
-  backText: { color: Colors.electricBlue, fontSize: 12, fontWeight: '700', letterSpacing: 1 },
-  title: { fontSize: 28, fontWeight: '900', color: Colors.textPrimary, letterSpacing: 2, marginBottom: 20 },
+  backText: { color: Colors.primary, fontSize: 12, fontWeight: '700', letterSpacing: 1 },
+  title: { fontSize: 28, fontWeight: '900', color: Colors.foreground, letterSpacing: 2, marginBottom: 20 },
 
   statsRow: { flexDirection: 'row', gap: 10, marginBottom: 24 },
   statBox: {
-    flex: 1, backgroundColor: Colors.backgroundCard, borderRadius: 10,
+    flex: 1, backgroundColor: Colors.card, borderRadius: 0,
     borderWidth: 2, borderColor: Colors.border, padding: 14, alignItems: 'center',
   },
-  statValue: { fontSize: 22, fontWeight: '900', color: Colors.textPrimary, fontFamily: mono },
-  statLabel: { fontSize: 8, color: Colors.textMuted, fontWeight: '700', letterSpacing: 1, marginTop: 4 },
+  statValue: { fontSize: 22, fontWeight: '900', color: Colors.foreground, fontFamily: mono },
+  statLabel: { fontSize: 8, color: Colors.mutedForeground, fontWeight: '700', letterSpacing: 1, marginTop: 4 },
 
   categorySection: { marginBottom: 20 },
   catHeader: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 10 },
   catDot: { width: 8, height: 8, borderRadius: 4 },
-  catTitle: { fontSize: 11, fontWeight: '800', color: Colors.textMuted, letterSpacing: 2 },
-  catCount: { fontSize: 10, color: Colors.textDisabled, fontFamily: mono },
+  catTitle: { fontSize: 11, fontWeight: '800', color: Colors.mutedForeground, letterSpacing: 2 },
+  catCount: { fontSize: 10, color: Colors.mutedForeground, fontFamily: mono },
 
   techCard: {
-    backgroundColor: Colors.backgroundCard, borderRadius: 10, borderWidth: 2,
+    backgroundColor: Colors.card, borderRadius: 0, borderWidth: 2,
     borderColor: Colors.border, padding: 14, marginBottom: 8,
   },
   techTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  techName: { fontSize: 14, fontWeight: '700', color: Colors.textPrimary },
+  techName: { fontSize: 14, fontWeight: '700', color: Colors.foreground },
   outdatedBadge: {
-    backgroundColor: `${Colors.warningAmber}15`, borderWidth: 1,
-    borderColor: `${Colors.warningAmber}40`, borderRadius: 4,
+    backgroundColor: `${Colors.yellow}15`, borderWidth: 1,
+    borderColor: `${Colors.yellow}40`, borderRadius: 4,
     paddingHorizontal: 6, paddingVertical: 2,
   },
-  outdatedText: { fontSize: 8, color: Colors.warningAmber, fontWeight: '900', letterSpacing: 0.5 },
+  outdatedText: { fontSize: 8, color: Colors.yellow, fontWeight: '900', letterSpacing: 0.5 },
   techMeta: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 6 },
-  techVersion: { fontSize: 11, color: Colors.textMuted, fontFamily: mono },
-  techLatest: { fontSize: 10, color: Colors.textDisabled },
+  techVersion: { fontSize: 11, color: Colors.mutedForeground, fontFamily: mono },
+  techLatest: { fontSize: 10, color: Colors.mutedForeground },
   cveBadge: {
     flexDirection: 'row', alignItems: 'center', gap: 4,
-    backgroundColor: `${Colors.danger}10`, borderRadius: 4,
+    backgroundColor: `${Colors.destructive}10`, borderRadius: 4,
     paddingHorizontal: 6, paddingVertical: 2,
   },
-  cveText: { fontSize: 9, color: Colors.danger, fontWeight: '800' },
+  cveText: { fontSize: 9, color: Colors.destructive, fontWeight: '800' },
   confidenceRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 8 },
-  confidenceBar: { flex: 1, height: 4, backgroundColor: Colors.backgroundElevated, borderRadius: 2, overflow: 'hidden' },
-  confidenceFill: { height: '100%', backgroundColor: Colors.electricBlue, borderRadius: 2 },
-  confidenceText: { fontSize: 10, color: Colors.textDisabled, fontFamily: mono },
+  confidenceBar: { flex: 1, height: 4, backgroundColor: Colors.muted, borderRadius: 2, overflow: 'hidden' },
+  confidenceFill: { height: '100%', backgroundColor: Colors.primary, borderRadius: 2 },
+  confidenceText: { fontSize: 10, color: Colors.mutedForeground, fontFamily: mono },
 
   emptyCard: {
-    backgroundColor: Colors.backgroundCard, borderRadius: 12, borderWidth: 2,
+    backgroundColor: Colors.card, borderRadius: 0, borderWidth: 2,
     borderColor: Colors.border, padding: 40, alignItems: 'center', marginTop: 20,
   },
-  emptyTitle: { fontSize: 14, fontWeight: '900', color: Colors.textPrimary, marginTop: 12, letterSpacing: 2 },
-  emptySubtitle: { fontSize: 12, color: Colors.textMuted, marginTop: 4, textAlign: 'center' },
+  emptyTitle: { fontSize: 14, fontWeight: '900', color: Colors.foreground, marginTop: 12, letterSpacing: 2 },
+  emptySubtitle: { fontSize: 12, color: Colors.mutedForeground, marginTop: 4, textAlign: 'center' },
 });

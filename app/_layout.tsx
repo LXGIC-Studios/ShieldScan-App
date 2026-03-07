@@ -16,7 +16,7 @@ export default function RootLayout() {
           <Stack
             screenOptions={{
               headerShown: false,
-              contentStyle: { backgroundColor: Colors.backgroundDark },
+              contentStyle: { backgroundColor: Colors.background },
               animation: 'fade',
             }}
           />

@@ -37,7 +37,7 @@ export default function NewSiteScreen() {
       contentContainerStyle={{ paddingTop: insets.top + 16, paddingBottom: insets.bottom + 100, paddingHorizontal: 16 }}
     >
       <TouchableOpacity onPress={() => router.back()} style={styles.backBtn}>
-        <ArrowLeft size={16} color={Colors.electricBlue} />
+        <ArrowLeft size={16} color={Colors.primary} />
         <Text style={styles.backText}>SITES</Text>
       </TouchableOpacity>
 
@@ -48,13 +48,13 @@ export default function NewSiteScreen() {
         <View style={styles.inputGroup}>
           <Text style={styles.label}>WEBSITE URL</Text>
           <View style={styles.inputWrap}>
-            <Globe size={16} color={Colors.textMuted} />
+            <Globe size={16} color={Colors.mutedForeground} />
             <TextInput
               style={styles.input}
               value={url}
               onChangeText={setUrl}
               placeholder="https://example.com"
-              placeholderTextColor={Colors.textDisabled}
+              placeholderTextColor={Colors.mutedForeground}
               autoCapitalize="none"
               autoCorrect={false}
               keyboardType="url"
@@ -69,7 +69,7 @@ export default function NewSiteScreen() {
             value={name}
             onChangeText={setName}
             placeholder="My Website"
-            placeholderTextColor={Colors.textDisabled}
+            placeholderTextColor={Colors.mutedForeground}
           />
         </View>
 
@@ -80,7 +80,7 @@ export default function NewSiteScreen() {
             value={description}
             onChangeText={setDescription}
             placeholder="Brief description..."
-            placeholderTextColor={Colors.textDisabled}
+            placeholderTextColor={Colors.mutedForeground}
             multiline
           />
         </View>
@@ -106,33 +106,33 @@ export default function NewSiteScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: Colors.backgroundDark },
+  container: { flex: 1, backgroundColor: Colors.background },
   backBtn: { flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 16 },
-  backText: { color: Colors.electricBlue, fontSize: 12, fontWeight: '700', letterSpacing: 1 },
-  title: { fontSize: 28, fontWeight: '900', color: Colors.textPrimary, letterSpacing: 2 },
-  subtitle: { fontSize: 12, color: Colors.textMuted, marginTop: 4, marginBottom: 24 },
+  backText: { color: Colors.primary, fontSize: 12, fontWeight: '700', letterSpacing: 1 },
+  title: { fontSize: 28, fontWeight: '900', color: Colors.foreground, letterSpacing: 2 },
+  subtitle: { fontSize: 12, color: Colors.mutedForeground, marginTop: 4, marginBottom: 24 },
   card: {
-    backgroundColor: Colors.backgroundCard, borderRadius: 16, borderWidth: 2,
+    backgroundColor: Colors.card, borderRadius: 0, borderWidth: 2,
     borderColor: Colors.border, padding: 24,
   },
   inputGroup: { marginBottom: 20 },
-  label: { fontSize: 10, fontWeight: '800', color: Colors.textMuted, letterSpacing: 2, marginBottom: 8 },
+  label: { fontSize: 10, fontWeight: '800', color: Colors.mutedForeground, letterSpacing: 2, marginBottom: 8 },
   inputWrap: {
     flexDirection: 'row', alignItems: 'center', gap: 10,
-    backgroundColor: Colors.backgroundInput, borderWidth: 2, borderColor: Colors.border,
-    borderRadius: 10, paddingHorizontal: 14,
+    backgroundColor: Colors.input, borderWidth: 2, borderColor: Colors.border,
+    borderRadius: 0, paddingHorizontal: 14,
   },
   input: {
-    flex: 1, color: Colors.textPrimary, fontSize: 15, paddingVertical: 14,
+    flex: 1, color: Colors.foreground, fontSize: 15, paddingVertical: 14,
     fontFamily: Platform.OS === 'ios' ? 'Menlo' : 'monospace',
   },
   inputFull: {
-    backgroundColor: Colors.backgroundInput, borderWidth: 2, borderColor: Colors.border,
-    borderRadius: 10, color: Colors.textPrimary, fontSize: 15,
+    backgroundColor: Colors.input, borderWidth: 2, borderColor: Colors.border,
+    borderRadius: 0, color: Colors.foreground, fontSize: 15,
     paddingHorizontal: 14, paddingVertical: 14,
   },
   addButton: {
-    backgroundColor: Colors.acidGreen, borderRadius: 10, flexDirection: 'row',
+    backgroundColor: Colors.primary, borderRadius: 0, flexDirection: 'row',
     alignItems: 'center', justifyContent: 'center', gap: 8,
     paddingVertical: 16, marginTop: 8,
   },

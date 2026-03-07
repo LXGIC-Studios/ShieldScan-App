@@ -72,7 +72,7 @@ export default function SitesScreen() {
         paddingTop: insets.top + 16, paddingBottom: insets.bottom + 100, paddingHorizontal: 16,
       }}
       refreshControl={
-        <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={Colors.electricBlue} />
+        <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={Colors.primary} />
       }
     >
       {/* Header */}
@@ -94,13 +94,13 @@ export default function SitesScreen() {
       {/* Search + View Toggle */}
       <View style={styles.searchRow}>
         <View style={styles.searchBox}>
-          <Search size={16} color={Colors.textMuted} />
+          <Search size={16} color={Colors.mutedForeground} />
           <TextInput
             style={styles.searchInput}
             value={search}
             onChangeText={(t) => { setSearch(t); setPage(1); }}
             placeholder="Search sites..."
-            placeholderTextColor={Colors.textDisabled}
+            placeholderTextColor={Colors.mutedForeground}
             autoCapitalize="none"
             autoCorrect={false}
           />
@@ -110,23 +110,23 @@ export default function SitesScreen() {
             style={[styles.viewBtn, viewMode === 'list' && styles.viewBtnActive]}
             onPress={() => setViewMode('list')}
           >
-            <List size={16} color={viewMode === 'list' ? Colors.electricBlue : Colors.textDisabled} />
+            <List size={16} color={viewMode === 'list' ? Colors.primary : Colors.mutedForeground} />
           </TouchableOpacity>
           <TouchableOpacity
             style={[styles.viewBtn, viewMode === 'grid' && styles.viewBtnActive]}
             onPress={() => setViewMode('grid')}
           >
-            <Grid3X3 size={16} color={viewMode === 'grid' ? Colors.electricBlue : Colors.textDisabled} />
+            <Grid3X3 size={16} color={viewMode === 'grid' ? Colors.primary : Colors.mutedForeground} />
           </TouchableOpacity>
         </View>
       </View>
 
       {/* Content */}
       {loading ? (
-        <ActivityIndicator color={Colors.electricBlue} size="large" style={{ marginTop: 60 }} />
+        <ActivityIndicator color={Colors.primary} size="large" style={{ marginTop: 60 }} />
       ) : error ? (
         <View style={styles.emptyCard}>
-          <AlertTriangle size={32} color={Colors.danger} />
+          <AlertTriangle size={32} color={Colors.destructive} />
           <Text style={styles.emptyTitle}>LOAD FAILED</Text>
           <TouchableOpacity style={styles.retryBtn} onPress={onRefresh}>
             <Text style={styles.retryText}>RETRY</Text>
@@ -134,7 +134,7 @@ export default function SitesScreen() {
         </View>
       ) : filtered.length === 0 ? (
         <View style={styles.emptyCard}>
-          <Globe size={32} color={Colors.textDisabled} />
+          <Globe size={32} color={Colors.mutedForeground} />
           <Text style={styles.emptyTitle}>NO SITES DETECTED</Text>
           <Text style={styles.emptySubtitle}>Add your first website to start monitoring</Text>
           <TouchableOpacity
@@ -166,7 +166,7 @@ export default function SitesScreen() {
                 <View style={styles.siteNameRow}>
                   <Text style={styles.siteName} numberOfLines={1}>{site.name}</Text>
                   {site.is_verified && (
-                    <ShieldCheck size={14} color={Colors.acidGreen} />
+                    <ShieldCheck size={14} color={Colors.primary} />
                   )}
                 </View>
                 <Text style={styles.siteUrl} numberOfLines={1}>{site.url}</Text>
@@ -176,7 +176,7 @@ export default function SitesScreen() {
                   </Text>
                 )}
               </View>
-              <ChevronRight size={16} color={Colors.textDisabled} />
+              <ChevronRight size={16} color={Colors.mutedForeground} />
             </View>
             <View style={styles.siteCardBottom}>
               <TouchableOpacity
@@ -216,7 +216,7 @@ export default function SitesScreen() {
               <Text style={styles.gridUrl} numberOfLines={1}>{site.url}</Text>
               {site.is_verified && (
                 <View style={styles.verifiedBadge}>
-                  <ShieldCheck size={10} color={Colors.acidGreen} />
+                  <ShieldCheck size={10} color={Colors.primary} />
                   <Text style={styles.verifiedText}>VERIFIED</Text>
                 </View>
               )}
@@ -250,12 +250,12 @@ export default function SitesScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: Colors.backgroundDark },
+  container: { flex: 1, backgroundColor: Colors.background },
   header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: 20 },
-  headerLabel: { fontSize: 10, color: Colors.electricBlue, letterSpacing: 3, fontWeight: '700' },
-  title: { fontSize: 32, fontWeight: '900', color: Colors.textPrimary, letterSpacing: 2 },
+  headerLabel: { fontSize: 10, color: Colors.primary, letterSpacing: 3, fontWeight: '700' },
+  title: { fontSize: 32, fontWeight: '900', color: Colors.foreground, letterSpacing: 2 },
   addButton: {
-    backgroundColor: Colors.acidGreen, borderRadius: 8, flexDirection: 'row',
+    backgroundColor: Colors.primary, borderRadius: 0, flexDirection: 'row',
     alignItems: 'center', gap: 6, paddingHorizontal: 14, paddingVertical: 10,
   },
   addButtonText: { color: '#000', fontWeight: '900', fontSize: 12, letterSpacing: 1 },
@@ -264,20 +264,20 @@ const styles = StyleSheet.create({
   searchRow: { flexDirection: 'row', gap: 10, marginBottom: 16 },
   searchBox: {
     flex: 1, flexDirection: 'row', alignItems: 'center', gap: 8,
-    backgroundColor: Colors.backgroundCard, borderWidth: 2, borderColor: Colors.border,
-    borderRadius: 10, paddingHorizontal: 12,
+    backgroundColor: Colors.card, borderWidth: 2, borderColor: Colors.border,
+    borderRadius: 0, paddingHorizontal: 12,
   },
   searchInput: {
-    flex: 1, color: Colors.textPrimary, fontSize: 14, paddingVertical: 12,
+    flex: 1, color: Colors.foreground, fontSize: 14, paddingVertical: 12,
     fontFamily: Platform.OS === 'ios' ? 'Menlo' : 'monospace',
   },
-  viewToggle: { flexDirection: 'row', backgroundColor: Colors.backgroundCard, borderRadius: 10, borderWidth: 2, borderColor: Colors.border },
+  viewToggle: { flexDirection: 'row', backgroundColor: Colors.card, borderRadius: 0, borderWidth: 2, borderColor: Colors.border },
   viewBtn: { padding: 12 },
-  viewBtnActive: { backgroundColor: `${Colors.electricBlue}15` },
+  viewBtnActive: { backgroundColor: `${Colors.primary}15` },
 
   // Site card list
   siteCard: {
-    backgroundColor: Colors.backgroundCard, borderRadius: 12, borderWidth: 2,
+    backgroundColor: Colors.card, borderRadius: 0, borderWidth: 2,
     borderColor: Colors.border, padding: 16, marginBottom: 10,
   },
   siteCardTop: { flexDirection: 'row', alignItems: 'center', gap: 12 },
@@ -288,24 +288,24 @@ const styles = StyleSheet.create({
   },
   scoreValue: { fontSize: 18, fontWeight: '900', fontFamily: Platform.OS === 'ios' ? 'Menlo' : 'monospace' },
   siteNameRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  siteName: { fontSize: 15, fontWeight: '700', color: Colors.textPrimary },
-  siteUrl: { fontSize: 11, color: Colors.textMuted, marginTop: 2, fontFamily: Platform.OS === 'ios' ? 'Menlo' : 'monospace' },
-  lastScan: { fontSize: 10, color: Colors.textDisabled, marginTop: 3 },
+  siteName: { fontSize: 15, fontWeight: '700', color: Colors.foreground },
+  siteUrl: { fontSize: 11, color: Colors.mutedForeground, marginTop: 2, fontFamily: Platform.OS === 'ios' ? 'Menlo' : 'monospace' },
+  lastScan: { fontSize: 10, color: Colors.mutedForeground, marginTop: 3 },
   siteCardBottom: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 12 },
   scanBtn: {
-    backgroundColor: `${Colors.electricBlue}15`, borderWidth: 1,
-    borderColor: `${Colors.electricBlue}40`, borderRadius: 6,
+    backgroundColor: `${Colors.primary}15`, borderWidth: 1,
+    borderColor: `${Colors.primary}40`, borderRadius: 6,
     paddingHorizontal: 14, paddingVertical: 7,
   },
-  scanBtnText: { color: Colors.electricBlue, fontSize: 11, fontWeight: '800', letterSpacing: 1 },
-  alertCountBadge: { backgroundColor: `${Colors.danger}15`, borderRadius: 6, paddingHorizontal: 10, paddingVertical: 4 },
-  alertCountText: { color: Colors.danger, fontSize: 10, fontWeight: '800', letterSpacing: 1 },
+  scanBtnText: { color: Colors.primary, fontSize: 11, fontWeight: '800', letterSpacing: 1 },
+  alertCountBadge: { backgroundColor: `${Colors.destructive}15`, borderRadius: 6, paddingHorizontal: 10, paddingVertical: 4 },
+  alertCountText: { color: Colors.destructive, fontSize: 10, fontWeight: '800', letterSpacing: 1 },
 
   // Grid
   gridWrap: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
   gridCard: {
     width: '48%' as unknown as number, flexGrow: 1, flexBasis: '47%',
-    backgroundColor: Colors.backgroundCard, borderRadius: 12, borderWidth: 2,
+    backgroundColor: Colors.card, borderRadius: 0, borderWidth: 2,
     borderColor: Colors.border, padding: 16, alignItems: 'center',
   },
   gridScoreCircle: {
@@ -314,37 +314,37 @@ const styles = StyleSheet.create({
   },
   gridScoreText: { fontSize: 20, fontWeight: '900', fontFamily: Platform.OS === 'ios' ? 'Menlo' : 'monospace' },
   gridGradeText: { fontSize: 10, fontWeight: '700' },
-  gridName: { fontSize: 13, fontWeight: '700', color: Colors.textPrimary, textAlign: 'center' },
-  gridUrl: { fontSize: 10, color: Colors.textMuted, marginTop: 2, textAlign: 'center' },
+  gridName: { fontSize: 13, fontWeight: '700', color: Colors.foreground, textAlign: 'center' },
+  gridUrl: { fontSize: 10, color: Colors.mutedForeground, marginTop: 2, textAlign: 'center' },
   verifiedBadge: {
     flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 8,
-    backgroundColor: `${Colors.acidGreen}15`, borderRadius: 4,
+    backgroundColor: `${Colors.primary}15`, borderRadius: 4,
     paddingHorizontal: 8, paddingVertical: 3,
   },
-  verifiedText: { fontSize: 9, color: Colors.acidGreen, fontWeight: '800', letterSpacing: 1 },
+  verifiedText: { fontSize: 9, color: Colors.primary, fontWeight: '800', letterSpacing: 1 },
 
   // Pagination
   pagination: { flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: 16, marginTop: 16 },
   pageBtn: {
-    borderWidth: 1, borderColor: Colors.electricBlue, borderRadius: 6,
+    borderWidth: 1, borderColor: Colors.primary, borderRadius: 6,
     paddingHorizontal: 14, paddingVertical: 8,
   },
   pageBtnDisabled: { opacity: 0.3 },
-  pageBtnText: { color: Colors.electricBlue, fontSize: 11, fontWeight: '800', letterSpacing: 1 },
-  pageInfo: { color: Colors.textMuted, fontSize: 12, fontWeight: '700', fontFamily: Platform.OS === 'ios' ? 'Menlo' : 'monospace' },
+  pageBtnText: { color: Colors.primary, fontSize: 11, fontWeight: '800', letterSpacing: 1 },
+  pageInfo: { color: Colors.mutedForeground, fontSize: 12, fontWeight: '700', fontFamily: Platform.OS === 'ios' ? 'Menlo' : 'monospace' },
 
   // Empty
   emptyCard: {
-    backgroundColor: Colors.backgroundCard, borderRadius: 12, borderWidth: 2,
+    backgroundColor: Colors.card, borderRadius: 0, borderWidth: 2,
     borderColor: Colors.border, padding: 40, alignItems: 'center', marginTop: 20,
   },
-  emptyTitle: { fontSize: 14, fontWeight: '900', color: Colors.textPrimary, marginTop: 12, letterSpacing: 2 },
-  emptySubtitle: { fontSize: 12, color: Colors.textMuted, textAlign: 'center', marginTop: 4 },
+  emptyTitle: { fontSize: 14, fontWeight: '900', color: Colors.foreground, marginTop: 12, letterSpacing: 2 },
+  emptySubtitle: { fontSize: 12, color: Colors.mutedForeground, textAlign: 'center', marginTop: 4 },
   emptyButton: {
-    backgroundColor: Colors.acidGreen, borderRadius: 8, flexDirection: 'row',
+    backgroundColor: Colors.primary, borderRadius: 0, flexDirection: 'row',
     alignItems: 'center', gap: 6, paddingHorizontal: 20, paddingVertical: 12, marginTop: 16,
   },
   emptyBtnText: { color: '#000', fontWeight: '900', fontSize: 12, letterSpacing: 1 },
-  retryBtn: { marginTop: 12, borderWidth: 2, borderColor: Colors.danger, borderRadius: 6, paddingHorizontal: 20, paddingVertical: 8 },
-  retryText: { color: Colors.danger, fontWeight: '800', letterSpacing: 2, fontSize: 11 },
+  retryBtn: { marginTop: 12, borderWidth: 2, borderColor: Colors.destructive, borderRadius: 6, paddingHorizontal: 20, paddingVertical: 8 },
+  retryText: { color: Colors.destructive, fontWeight: '800', letterSpacing: 2, fontSize: 11 },
 });

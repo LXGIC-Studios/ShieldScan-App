@@ -57,25 +57,25 @@ export default function SiteScansScreen() {
     <ScrollView
       style={styles.container}
       contentContainerStyle={{ paddingTop: insets.top + 16, paddingBottom: insets.bottom + 100, paddingHorizontal: 16 }}
-      refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={Colors.electricBlue} />}
+      refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={Colors.primary} />}
     >
       <TouchableOpacity onPress={() => router.back()} style={styles.backBtn}>
-        <ArrowLeft size={16} color={Colors.electricBlue} />
+        <ArrowLeft size={16} color={Colors.primary} />
         <Text style={styles.backText}>SITE DETAIL</Text>
       </TouchableOpacity>
 
       <Text style={styles.title}>SCAN HISTORY</Text>
 
       {loading ? (
-        <ActivityIndicator color={Colors.electricBlue} size="large" style={{ marginTop: 60 }} />
+        <ActivityIndicator color={Colors.primary} size="large" style={{ marginTop: 60 }} />
       ) : error ? (
         <View style={styles.emptyCard}>
-          <AlertTriangle size={32} color={Colors.danger} />
+          <AlertTriangle size={32} color={Colors.destructive} />
           <Text style={styles.emptyTitle}>LOAD FAILED</Text>
         </View>
       ) : scans.length === 0 ? (
         <View style={styles.emptyCard}>
-          <Scan size={32} color={Colors.textDisabled} />
+          <Scan size={32} color={Colors.mutedForeground} />
           <Text style={styles.emptyTitle}>NO SCANS YET</Text>
           <Text style={styles.emptySubtitle}>Initiate your first scan from the site detail page</Text>
         </View>
@@ -105,7 +105,7 @@ export default function SiteScansScreen() {
                   </Text>
                   {scoreChange !== null && scoreChange !== 0 && (
                     <Text style={[styles.scoreChange, {
-                      color: scoreChange > 0 ? Colors.acidGreen : Colors.danger,
+                      color: scoreChange > 0 ? Colors.primary : Colors.destructive,
                     }]}>
                       {scoreChange > 0 ? '▲' : '▼'} {Math.abs(scoreChange)}
                     </Text>
@@ -159,35 +159,35 @@ export default function SiteScansScreen() {
 const mono = Platform.OS === 'ios' ? 'Menlo' : 'monospace';
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: Colors.backgroundDark },
+  container: { flex: 1, backgroundColor: Colors.background },
   backBtn: { flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 16 },
-  backText: { color: Colors.electricBlue, fontSize: 12, fontWeight: '700', letterSpacing: 1 },
-  title: { fontSize: 28, fontWeight: '900', color: Colors.textPrimary, letterSpacing: 2, marginBottom: 20 },
+  backText: { color: Colors.primary, fontSize: 12, fontWeight: '700', letterSpacing: 1 },
+  title: { fontSize: 28, fontWeight: '900', color: Colors.foreground, letterSpacing: 2, marginBottom: 20 },
 
   scanCard: {
-    backgroundColor: Colors.backgroundCard, borderRadius: 12, borderWidth: 2,
+    backgroundColor: Colors.card, borderRadius: 0, borderWidth: 2,
     borderColor: Colors.border, padding: 16, marginBottom: 10,
   },
   scanHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 },
   statusBadge: { borderWidth: 1, borderRadius: 4, paddingHorizontal: 8, paddingVertical: 3 },
   statusText: { fontSize: 9, fontWeight: '900', letterSpacing: 0.5 },
-  scanDate: { fontSize: 10, color: Colors.textDisabled },
+  scanDate: { fontSize: 10, color: Colors.mutedForeground },
   scanBody: { gap: 10 },
   scoreSection: { flexDirection: 'row', alignItems: 'baseline', gap: 8 },
   scanScore: { fontSize: 32, fontWeight: '900', fontFamily: mono },
   scoreChange: { fontSize: 14, fontWeight: '800' },
   scanStats: { flexDirection: 'row', gap: 20 },
   scanStatRow: {},
-  scanStatLabel: { fontSize: 9, color: Colors.textMuted, fontWeight: '700', letterSpacing: 1 },
-  scanStatValue: { fontSize: 14, color: Colors.textPrimary, fontWeight: '700', fontFamily: mono, marginTop: 2 },
+  scanStatLabel: { fontSize: 9, color: Colors.mutedForeground, fontWeight: '700', letterSpacing: 1 },
+  scanStatValue: { fontSize: 14, color: Colors.foreground, fontWeight: '700', fontFamily: mono, marginTop: 2 },
   sevRow: { flexDirection: 'row', gap: 6, marginTop: 4 },
   sevPill: { borderWidth: 1, borderRadius: 4, paddingHorizontal: 8, paddingVertical: 3 },
   sevPillText: { fontSize: 10, fontWeight: '900', fontFamily: mono },
 
   emptyCard: {
-    backgroundColor: Colors.backgroundCard, borderRadius: 12, borderWidth: 2,
+    backgroundColor: Colors.card, borderRadius: 0, borderWidth: 2,
     borderColor: Colors.border, padding: 40, alignItems: 'center', marginTop: 20,
   },
-  emptyTitle: { fontSize: 14, fontWeight: '900', color: Colors.textPrimary, marginTop: 12, letterSpacing: 2 },
-  emptySubtitle: { fontSize: 12, color: Colors.textMuted, marginTop: 4, textAlign: 'center' },
+  emptyTitle: { fontSize: 14, fontWeight: '900', color: Colors.foreground, marginTop: 12, letterSpacing: 2 },
+  emptySubtitle: { fontSize: 12, color: Colors.mutedForeground, marginTop: 4, textAlign: 'center' },
 });

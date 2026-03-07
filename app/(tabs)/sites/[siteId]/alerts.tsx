@@ -56,10 +56,10 @@ export default function SiteAlertsScreen() {
     <ScrollView
       style={styles.container}
       contentContainerStyle={{ paddingTop: insets.top + 16, paddingBottom: insets.bottom + 100, paddingHorizontal: 16 }}
-      refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={Colors.electricBlue} />}
+      refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={Colors.primary} />}
     >
       <TouchableOpacity onPress={() => router.back()} style={styles.backBtn}>
-        <ArrowLeft size={16} color={Colors.electricBlue} />
+        <ArrowLeft size={16} color={Colors.primary} />
         <Text style={styles.backText}>SITE DETAIL</Text>
       </TouchableOpacity>
 
@@ -82,10 +82,10 @@ export default function SiteAlertsScreen() {
       </ScrollView>
 
       {loading ? (
-        <ActivityIndicator color={Colors.electricBlue} size="large" style={{ marginTop: 60 }} />
+        <ActivityIndicator color={Colors.primary} size="large" style={{ marginTop: 60 }} />
       ) : filtered.length === 0 ? (
         <View style={styles.emptyCard}>
-          <Bell size={32} color={Colors.textDisabled} />
+          <Bell size={32} color={Colors.mutedForeground} />
           <Text style={styles.emptyTitle}>NO ALERTS</Text>
           <Text style={styles.emptySubtitle}>
             {alerts.length === 0 ? 'No alerts for this site yet' : 'No alerts match current filters'}
@@ -127,7 +127,7 @@ export default function SiteAlertsScreen() {
                 <Text style={styles.dateText}>{formatDate(alert.created_at)}</Text>
               </View>
             </View>
-            <ChevronRight size={14} color={Colors.textDisabled} />
+            <ChevronRight size={14} color={Colors.mutedForeground} />
           </TouchableOpacity>
         ))
       )}
@@ -136,22 +136,22 @@ export default function SiteAlertsScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: Colors.backgroundDark },
+  container: { flex: 1, backgroundColor: Colors.background },
   backBtn: { flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 16 },
-  backText: { color: Colors.electricBlue, fontSize: 12, fontWeight: '700', letterSpacing: 1 },
-  title: { fontSize: 28, fontWeight: '900', color: Colors.textPrimary, letterSpacing: 2 },
-  count: { fontSize: 12, color: Colors.textMuted, marginTop: 4, marginBottom: 16 },
+  backText: { color: Colors.primary, fontSize: 12, fontWeight: '700', letterSpacing: 1 },
+  title: { fontSize: 28, fontWeight: '900', color: Colors.foreground, letterSpacing: 2 },
+  count: { fontSize: 12, color: Colors.mutedForeground, marginTop: 4, marginBottom: 16 },
   filterRow: { flexDirection: 'row', marginBottom: 16 },
   filterChip: {
-    backgroundColor: Colors.backgroundCard, borderWidth: 2, borderColor: Colors.border,
-    borderRadius: 8, paddingHorizontal: 14, paddingVertical: 8, marginRight: 8,
+    backgroundColor: Colors.card, borderWidth: 2, borderColor: Colors.border,
+    borderRadius: 0, paddingHorizontal: 14, paddingVertical: 8, marginRight: 8,
   },
-  filterChipActive: { backgroundColor: `${Colors.electricBlue}15`, borderColor: Colors.electricBlue },
-  filterText: { color: Colors.textMuted, fontSize: 10, fontWeight: '800', letterSpacing: 1 },
-  filterTextActive: { color: Colors.electricBlue },
+  filterChipActive: { backgroundColor: `${Colors.primary}15`, borderColor: Colors.primary },
+  filterText: { color: Colors.mutedForeground, fontSize: 10, fontWeight: '800', letterSpacing: 1 },
+  filterTextActive: { color: Colors.primary },
 
   alertCard: {
-    backgroundColor: Colors.backgroundCard, borderRadius: 12, borderWidth: 2,
+    backgroundColor: Colors.card, borderRadius: 0, borderWidth: 2,
     borderColor: Colors.border, padding: 14, flexDirection: 'row',
     alignItems: 'center', gap: 10, marginBottom: 8,
   },
@@ -159,18 +159,18 @@ const styles = StyleSheet.create({
   alertHeader: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 4 },
   sevBadge: { borderWidth: 1, borderRadius: 4, paddingHorizontal: 8, paddingVertical: 2 },
   sevBadgeText: { fontSize: 9, fontWeight: '900', letterSpacing: 0.5 },
-  cveText: { fontSize: 10, color: Colors.electricBlue, fontWeight: '700', fontFamily: Platform.OS === 'ios' ? 'Menlo' : 'monospace' },
-  alertTitle: { fontSize: 13, fontWeight: '700', color: Colors.textPrimary, marginBottom: 4 },
-  techText: { fontSize: 10, color: Colors.textMuted, marginBottom: 6 },
+  cveText: { fontSize: 10, color: Colors.primary, fontWeight: '700', fontFamily: Platform.OS === 'ios' ? 'Menlo' : 'monospace' },
+  alertTitle: { fontSize: 13, fontWeight: '700', color: Colors.foreground, marginBottom: 4 },
+  techText: { fontSize: 10, color: Colors.mutedForeground, marginBottom: 6 },
   alertFooter: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   statusBadge: { borderWidth: 1, borderRadius: 4, paddingHorizontal: 6, paddingVertical: 2 },
   statusBadgeText: { fontSize: 8, fontWeight: '800', letterSpacing: 0.5 },
-  dateText: { fontSize: 10, color: Colors.textDisabled },
+  dateText: { fontSize: 10, color: Colors.mutedForeground },
 
   emptyCard: {
-    backgroundColor: Colors.backgroundCard, borderRadius: 12, borderWidth: 2,
+    backgroundColor: Colors.card, borderRadius: 0, borderWidth: 2,
     borderColor: Colors.border, padding: 40, alignItems: 'center', marginTop: 20,
   },
-  emptyTitle: { fontSize: 14, fontWeight: '900', color: Colors.textPrimary, marginTop: 12, letterSpacing: 2 },
-  emptySubtitle: { fontSize: 12, color: Colors.textMuted, marginTop: 4, textAlign: 'center' },
+  emptyTitle: { fontSize: 14, fontWeight: '900', color: Colors.foreground, marginTop: 12, letterSpacing: 2 },
+  emptySubtitle: { fontSize: 12, color: Colors.mutedForeground, marginTop: 4, textAlign: 'center' },
 });

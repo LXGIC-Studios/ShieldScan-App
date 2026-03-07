@@ -93,7 +93,7 @@ export default function AlertsScreen() {
       contentContainerStyle={{
         paddingTop: insets.top + 16, paddingBottom: insets.bottom + 100, paddingHorizontal: 16,
       }}
-      refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={Colors.electricBlue} />}
+      refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={Colors.primary} />}
     >
       <View style={styles.header}>
         <Text style={styles.headerLabel}>THREAT CENTER</Text>
@@ -148,20 +148,20 @@ export default function AlertsScreen() {
             <Text style={styles.bulkBtnText}>ACK</Text>
           </TouchableOpacity>
           <TouchableOpacity style={styles.bulkBtn} onPress={() => handleBulkAction('resolved')}>
-            <Text style={[styles.bulkBtnText, { color: Colors.acidGreen }]}>RESOLVE</Text>
+            <Text style={[styles.bulkBtnText, { color: Colors.primary }]}>RESOLVE</Text>
           </TouchableOpacity>
           <TouchableOpacity style={styles.bulkBtn} onPress={() => handleBulkAction('dismissed')}>
-            <Text style={[styles.bulkBtnText, { color: Colors.textMuted }]}>DISMISS</Text>
+            <Text style={[styles.bulkBtnText, { color: Colors.mutedForeground }]}>DISMISS</Text>
           </TouchableOpacity>
         </View>
       )}
 
       {/* Content */}
       {loading ? (
-        <ActivityIndicator color={Colors.electricBlue} size="large" style={{ marginTop: 60 }} />
+        <ActivityIndicator color={Colors.primary} size="large" style={{ marginTop: 60 }} />
       ) : error ? (
         <View style={styles.emptyCard}>
-          <AlertTriangle size={32} color={Colors.danger} />
+          <AlertTriangle size={32} color={Colors.destructive} />
           <Text style={styles.emptyTitle}>LOAD FAILED</Text>
           <TouchableOpacity style={styles.retryBtn} onPress={onRefresh}>
             <Text style={styles.retryText}>RETRY</Text>
@@ -169,7 +169,7 @@ export default function AlertsScreen() {
         </View>
       ) : alerts.length === 0 ? (
         <View style={styles.emptyCard}>
-          <Bell size={32} color={Colors.textDisabled} />
+          <Bell size={32} color={Colors.mutedForeground} />
           <Text style={styles.emptyTitle}>ALL CLEAR</Text>
           <Text style={styles.emptySubtitle}>No alerts match your current filters</Text>
         </View>
@@ -211,7 +211,7 @@ export default function AlertsScreen() {
                 <Text style={styles.alertDate}>{formatDate(alert.created_at)}</Text>
               </View>
             </View>
-            <ChevronRight size={14} color={Colors.textDisabled} />
+            <ChevronRight size={14} color={Colors.mutedForeground} />
           </TouchableOpacity>
         ))
       )}
@@ -241,20 +241,20 @@ export default function AlertsScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: Colors.backgroundDark },
+  container: { flex: 1, backgroundColor: Colors.background },
   header: { marginBottom: 16 },
-  headerLabel: { fontSize: 10, color: Colors.hotPink, letterSpacing: 3, fontWeight: '700' },
-  title: { fontSize: 32, fontWeight: '900', color: Colors.textPrimary, letterSpacing: 2 },
+  headerLabel: { fontSize: 10, color: Colors.pink, letterSpacing: 3, fontWeight: '700' },
+  title: { fontSize: 32, fontWeight: '900', color: Colors.foreground, letterSpacing: 2 },
 
   // Filters
   filterRow: { flexDirection: 'row', marginBottom: 12 },
   filterChip: {
-    backgroundColor: Colors.backgroundCard, borderWidth: 2, borderColor: Colors.border,
-    borderRadius: 8, paddingHorizontal: 14, paddingVertical: 8, marginRight: 8,
+    backgroundColor: Colors.card, borderWidth: 2, borderColor: Colors.border,
+    borderRadius: 0, paddingHorizontal: 14, paddingVertical: 8, marginRight: 8,
   },
-  filterChipActive: { backgroundColor: `${Colors.electricBlue}15`, borderColor: Colors.electricBlue },
-  filterText: { color: Colors.textMuted, fontSize: 10, fontWeight: '800', letterSpacing: 1 },
-  filterTextActive: { color: Colors.electricBlue },
+  filterChipActive: { backgroundColor: `${Colors.primary}15`, borderColor: Colors.primary },
+  filterText: { color: Colors.mutedForeground, fontSize: 10, fontWeight: '800', letterSpacing: 1 },
+  filterTextActive: { color: Colors.primary },
 
   sevFilterRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginBottom: 16 },
   sevChip: {
@@ -263,61 +263,61 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10, paddingVertical: 6,
   },
   sevDot: { width: 6, height: 6, borderRadius: 3 },
-  sevChipText: { fontSize: 9, fontWeight: '800', color: Colors.textMuted, letterSpacing: 1 },
+  sevChipText: { fontSize: 9, fontWeight: '800', color: Colors.mutedForeground, letterSpacing: 1 },
 
   // Bulk actions
   bulkBar: {
     flexDirection: 'row', alignItems: 'center', gap: 8,
-    backgroundColor: Colors.backgroundCard, borderWidth: 2, borderColor: Colors.electricBlue,
-    borderRadius: 8, padding: 10, marginBottom: 12,
+    backgroundColor: Colors.card, borderWidth: 2, borderColor: Colors.primary,
+    borderRadius: 0, padding: 10, marginBottom: 12,
   },
-  bulkCount: { fontSize: 10, color: Colors.electricBlue, fontWeight: '800', letterSpacing: 1, flex: 1 },
+  bulkCount: { fontSize: 10, color: Colors.primary, fontWeight: '800', letterSpacing: 1, flex: 1 },
   bulkBtn: { borderWidth: 1, borderColor: Colors.border, borderRadius: 4, paddingHorizontal: 10, paddingVertical: 4 },
-  bulkBtnText: { fontSize: 10, color: Colors.warningAmber, fontWeight: '800', letterSpacing: 1 },
+  bulkBtnText: { fontSize: 10, color: Colors.yellow, fontWeight: '800', letterSpacing: 1 },
 
   // Alert card
   alertCard: {
-    backgroundColor: Colors.backgroundCard, borderRadius: 12, borderWidth: 2,
+    backgroundColor: Colors.card, borderRadius: 0, borderWidth: 2,
     borderColor: Colors.border, padding: 14, flexDirection: 'row',
     alignItems: 'center', gap: 10, marginBottom: 8,
   },
-  alertCardSelected: { borderColor: Colors.electricBlue, backgroundColor: `${Colors.electricBlue}08` },
+  alertCardSelected: { borderColor: Colors.primary, backgroundColor: `${Colors.primary}08` },
   sevBarLeft: { width: 4, alignSelf: 'stretch', borderRadius: 2 },
   alertCardHeader: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 6 },
   severityBadge: { borderWidth: 1, borderRadius: 4, paddingHorizontal: 8, paddingVertical: 2 },
   severityText: { fontSize: 9, fontWeight: '900', letterSpacing: 0.5 },
   statusBadge: { borderWidth: 1, borderRadius: 4, paddingHorizontal: 6, paddingVertical: 2 },
   statusText: { fontSize: 8, fontWeight: '800', letterSpacing: 0.5 },
-  alertTitle: { fontSize: 14, fontWeight: '700', color: Colors.textPrimary, marginBottom: 2 },
-  alertDesc: { fontSize: 12, color: Colors.textMuted, lineHeight: 16, marginBottom: 6 },
+  alertTitle: { fontSize: 14, fontWeight: '700', color: Colors.foreground, marginBottom: 2 },
+  alertDesc: { fontSize: 12, color: Colors.mutedForeground, lineHeight: 16, marginBottom: 6 },
   alertFooter: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  alertSite: { fontSize: 10, color: Colors.textDisabled, fontWeight: '600' },
+  alertSite: { fontSize: 10, color: Colors.mutedForeground, fontWeight: '600' },
   alertCve: {
-    fontSize: 9, color: Colors.electricBlue, fontWeight: '700',
+    fontSize: 9, color: Colors.primary, fontWeight: '700',
     fontFamily: Platform.OS === 'ios' ? 'Menlo' : 'monospace',
   },
-  alertDate: { fontSize: 10, color: Colors.textDisabled },
+  alertDate: { fontSize: 10, color: Colors.mutedForeground },
 
   // Empty
   emptyCard: {
-    backgroundColor: Colors.backgroundCard, borderRadius: 12, borderWidth: 2,
+    backgroundColor: Colors.card, borderRadius: 0, borderWidth: 2,
     borderColor: Colors.border, padding: 40, alignItems: 'center', marginTop: 20,
   },
-  emptyTitle: { fontSize: 14, fontWeight: '900', color: Colors.textPrimary, marginTop: 12, letterSpacing: 2 },
-  emptySubtitle: { fontSize: 12, color: Colors.textMuted, marginTop: 4 },
-  retryBtn: { marginTop: 12, borderWidth: 2, borderColor: Colors.danger, borderRadius: 6, paddingHorizontal: 20, paddingVertical: 8 },
-  retryText: { color: Colors.danger, fontWeight: '800', letterSpacing: 2, fontSize: 11 },
+  emptyTitle: { fontSize: 14, fontWeight: '900', color: Colors.foreground, marginTop: 12, letterSpacing: 2 },
+  emptySubtitle: { fontSize: 12, color: Colors.mutedForeground, marginTop: 4 },
+  retryBtn: { marginTop: 12, borderWidth: 2, borderColor: Colors.destructive, borderRadius: 6, paddingHorizontal: 20, paddingVertical: 8 },
+  retryText: { color: Colors.destructive, fontWeight: '800', letterSpacing: 2, fontSize: 11 },
 
   // Pagination
   pagination: { flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: 16, marginTop: 16 },
   pageBtn: {
-    borderWidth: 1, borderColor: Colors.electricBlue, borderRadius: 6,
+    borderWidth: 1, borderColor: Colors.primary, borderRadius: 6,
     paddingHorizontal: 14, paddingVertical: 8,
   },
   pageBtnDisabled: { opacity: 0.3 },
-  pageBtnText: { color: Colors.electricBlue, fontSize: 11, fontWeight: '800', letterSpacing: 1 },
+  pageBtnText: { color: Colors.primary, fontSize: 11, fontWeight: '800', letterSpacing: 1 },
   pageInfo: {
-    color: Colors.textMuted, fontSize: 12, fontWeight: '700',
+    color: Colors.mutedForeground, fontSize: 12, fontWeight: '700',
     fontFamily: Platform.OS === 'ios' ? 'Menlo' : 'monospace',
   },
 });

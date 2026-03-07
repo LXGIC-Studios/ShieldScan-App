@@ -36,7 +36,7 @@ export default function SignUpScreen() {
         keyboardShouldPersistTaps="handled"
       >
         <View style={styles.logoContainer}>
-          <Shield size={32} color={Colors.electricBlue} />
+          <Shield size={32} color={Colors.primary} />
           <Text style={styles.logo}>SHIELD SCAN</Text>
           <Text style={styles.subtitle}>CREATE YOUR ACCOUNT</Text>
         </View>
@@ -51,18 +51,18 @@ export default function SignUpScreen() {
           <View style={styles.inputGroup}>
             <Text style={styles.label}>FULL NAME</Text>
             <View style={styles.inputWrap}>
-              <User size={16} color={Colors.textMuted} />
+              <User size={16} color={Colors.mutedForeground} />
               <TextInput style={styles.input} value={fullName} onChangeText={setFullName}
-                placeholder="John Doe" placeholderTextColor={Colors.textDisabled} autoCapitalize="words" />
+                placeholder="John Doe" placeholderTextColor={Colors.mutedForeground} autoCapitalize="words" />
             </View>
           </View>
 
           <View style={styles.inputGroup}>
             <Text style={styles.label}>EMAIL</Text>
             <View style={styles.inputWrap}>
-              <Mail size={16} color={Colors.textMuted} />
+              <Mail size={16} color={Colors.mutedForeground} />
               <TextInput style={styles.input} value={email} onChangeText={setEmail}
-                placeholder="you@company.com" placeholderTextColor={Colors.textDisabled}
+                placeholder="you@company.com" placeholderTextColor={Colors.mutedForeground}
                 keyboardType="email-address" autoCapitalize="none" autoCorrect={false} />
             </View>
           </View>
@@ -70,9 +70,9 @@ export default function SignUpScreen() {
           <View style={styles.inputGroup}>
             <Text style={styles.label}>PASSWORD</Text>
             <View style={styles.inputWrap}>
-              <Lock size={16} color={Colors.textMuted} />
+              <Lock size={16} color={Colors.mutedForeground} />
               <TextInput style={styles.input} value={password} onChangeText={setPassword}
-                placeholder="Min 8 characters" placeholderTextColor={Colors.textDisabled} secureTextEntry />
+                placeholder="Min 8 characters" placeholderTextColor={Colors.mutedForeground} secureTextEntry />
             </View>
           </View>
 
@@ -97,33 +97,33 @@ export default function SignUpScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: Colors.backgroundDark },
+  container: { flex: 1, backgroundColor: Colors.background },
   scroll: { flexGrow: 1, justifyContent: 'center', paddingHorizontal: 24 },
   logoContainer: { alignItems: 'center', marginBottom: 32 },
-  logo: { fontSize: 24, fontWeight: '900', color: Colors.textPrimary, letterSpacing: 4, marginTop: 8 },
-  subtitle: { fontSize: 10, color: Colors.textMuted, marginTop: 4, letterSpacing: 3, fontWeight: '700' },
+  logo: { fontSize: 24, fontWeight: '900', color: Colors.foreground, letterSpacing: 4, marginTop: 8 },
+  subtitle: { fontSize: 10, color: Colors.mutedForeground, marginTop: 4, letterSpacing: 3, fontWeight: '700' },
   card: {
-    backgroundColor: Colors.backgroundCard, borderWidth: 2, borderColor: Colors.border,
-    borderRadius: 16, padding: 28, maxWidth: 500, alignSelf: 'center', width: '100%',
+    backgroundColor: Colors.card, borderWidth: 2, borderColor: Colors.border,
+    borderRadius: 0, padding: 28, maxWidth: 500, alignSelf: 'center', width: '100%',
   },
   errorBox: {
-    backgroundColor: `${Colors.danger}10`, borderWidth: 1, borderColor: `${Colors.danger}40`,
-    borderRadius: 8, padding: 12, marginBottom: 16,
+    backgroundColor: `${Colors.destructive}10`, borderWidth: 1, borderColor: `${Colors.destructive}40`,
+    borderRadius: 0, padding: 12, marginBottom: 16,
   },
-  errorText: { fontSize: 12, color: Colors.danger, textAlign: 'center', fontWeight: '700' },
+  errorText: { fontSize: 12, color: Colors.destructive, textAlign: 'center', fontWeight: '700' },
   inputGroup: { marginBottom: 16 },
-  label: { fontSize: 10, fontWeight: '800', color: Colors.textMuted, marginBottom: 6, letterSpacing: 2 },
+  label: { fontSize: 10, fontWeight: '800', color: Colors.mutedForeground, marginBottom: 6, letterSpacing: 2 },
   inputWrap: {
     flexDirection: 'row', alignItems: 'center', gap: 10,
-    backgroundColor: Colors.backgroundInput, borderWidth: 2, borderColor: Colors.border,
-    borderRadius: 10, paddingHorizontal: 14,
+    backgroundColor: Colors.input, borderWidth: 2, borderColor: Colors.border,
+    borderRadius: 0, paddingHorizontal: 14,
   },
   input: {
-    flex: 1, color: Colors.textPrimary, fontSize: 15, paddingVertical: 14,
+    flex: 1, color: Colors.foreground, fontSize: 15, paddingVertical: 14,
     fontFamily: Platform.OS === 'ios' ? 'Menlo' : 'monospace',
   },
-  button: { backgroundColor: Colors.acidGreen, borderRadius: 10, paddingVertical: 16, alignItems: 'center', marginTop: 8 },
+  button: { backgroundColor: Colors.primary, borderRadius: 0, paddingVertical: 16, alignItems: 'center', marginTop: 8 },
   buttonText: { color: '#000', fontSize: 14, fontWeight: '900', letterSpacing: 2 },
   linkButton: { marginTop: 20, alignItems: 'center' },
-  linkText: { color: Colors.electricBlue, fontSize: 12, fontWeight: '600' },
+  linkText: { color: Colors.primary, fontSize: 12, fontWeight: '600' },
 });

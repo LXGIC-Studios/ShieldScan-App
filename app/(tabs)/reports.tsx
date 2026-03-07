@@ -90,10 +90,10 @@ export default function ReportsScreen() {
 
   const getStatusStyle = (status: string) => {
     switch (status) {
-      case 'ready': return { color: Colors.acidGreen, borderColor: `${Colors.acidGreen}40` };
-      case 'generating': return { color: Colors.warningAmber, borderColor: `${Colors.warningAmber}40` };
-      case 'failed': return { color: Colors.danger, borderColor: `${Colors.danger}40` };
-      default: return { color: Colors.textMuted, borderColor: Colors.border };
+      case 'ready': return { color: Colors.primary, borderColor: `${Colors.primary}40` };
+      case 'generating': return { color: Colors.yellow, borderColor: `${Colors.yellow}40` };
+      case 'failed': return { color: Colors.destructive, borderColor: `${Colors.destructive}40` };
+      default: return { color: Colors.mutedForeground, borderColor: Colors.border };
     }
   };
 
@@ -103,7 +103,7 @@ export default function ReportsScreen() {
       contentContainerStyle={{
         paddingTop: insets.top + 16, paddingBottom: insets.bottom + 100, paddingHorizontal: 16,
       }}
-      refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={Colors.electricBlue} />}
+      refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={Colors.primary} />}
     >
       <View style={styles.header}>
         <View>
@@ -128,15 +128,15 @@ export default function ReportsScreen() {
       </View>
 
       {loading ? (
-        <ActivityIndicator color={Colors.electricBlue} size="large" style={{ marginTop: 60 }} />
+        <ActivityIndicator color={Colors.primary} size="large" style={{ marginTop: 60 }} />
       ) : error ? (
         <View style={styles.emptyCard}>
-          <AlertTriangle size={32} color={Colors.danger} />
+          <AlertTriangle size={32} color={Colors.destructive} />
           <Text style={styles.emptyTitle}>LOAD FAILED</Text>
         </View>
       ) : reports.length === 0 ? (
         <View style={styles.emptyCard}>
-          <FileText size={32} color={Colors.textDisabled} />
+          <FileText size={32} color={Colors.mutedForeground} />
           <Text style={styles.emptyTitle}>NO REPORTS</Text>
           <Text style={styles.emptySubtitle}>Generate your first security report</Text>
         </View>
@@ -146,15 +146,15 @@ export default function ReportsScreen() {
           return (
             <View key={report.id} style={styles.reportCard}>
               <View style={styles.reportLeft}>
-                <View style={[styles.reportIcon, { backgroundColor: `${Colors.electricBlue}15` }]}>
-                  <FileText size={20} color={Colors.electricBlue} />
+                <View style={[styles.reportIcon, { backgroundColor: `${Colors.primary}15` }]}>
+                  <FileText size={20} color={Colors.primary} />
                 </View>
                 <View style={{ flex: 1 }}>
                   <Text style={styles.reportName}>{report.site_name} - Security Report</Text>
                   <View style={styles.reportMeta}>
-                    <Calendar size={10} color={Colors.textDisabled} />
+                    <Calendar size={10} color={Colors.mutedForeground} />
                     <Text style={styles.reportDate}>{formatDate(report.generated_at)}</Text>
-                    <Globe size={10} color={Colors.textDisabled} />
+                    <Globe size={10} color={Colors.mutedForeground} />
                     <Text style={styles.reportDate}>{report.site_name}</Text>
                   </View>
                 </View>
@@ -171,7 +171,7 @@ export default function ReportsScreen() {
                     style={styles.downloadBtn}
                     onPress={() => Linking.openURL(report.download_url)}
                   >
-                    <Download size={14} color={Colors.electricBlue} />
+                    <Download size={14} color={Colors.primary} />
                   </TouchableOpacity>
                 )}
               </View>
@@ -184,25 +184,25 @@ export default function ReportsScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: Colors.backgroundDark },
+  container: { flex: 1, backgroundColor: Colors.background },
   header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: 20 },
-  headerLabel: { fontSize: 10, color: Colors.acidGreen, letterSpacing: 3, fontWeight: '700' },
-  title: { fontSize: 32, fontWeight: '900', color: Colors.textPrimary, letterSpacing: 2 },
+  headerLabel: { fontSize: 10, color: Colors.primary, letterSpacing: 3, fontWeight: '700' },
+  title: { fontSize: 32, fontWeight: '900', color: Colors.foreground, letterSpacing: 2 },
   genButton: {
-    backgroundColor: Colors.acidGreen, borderRadius: 8, flexDirection: 'row',
+    backgroundColor: Colors.primary, borderRadius: 0, flexDirection: 'row',
     alignItems: 'center', gap: 6, paddingHorizontal: 14, paddingVertical: 10,
   },
   genButtonText: { color: '#000', fontWeight: '900', fontSize: 12, letterSpacing: 1 },
 
   reportCard: {
-    backgroundColor: Colors.backgroundCard, borderRadius: 12, borderWidth: 2,
+    backgroundColor: Colors.card, borderRadius: 0, borderWidth: 2,
     borderColor: Colors.border, padding: 14, marginBottom: 10,
   },
   reportLeft: { flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 10 },
-  reportIcon: { width: 40, height: 40, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
-  reportName: { fontSize: 13, fontWeight: '700', color: Colors.textPrimary },
+  reportIcon: { width: 40, height: 40, borderRadius: 0, alignItems: 'center', justifyContent: 'center' },
+  reportName: { fontSize: 13, fontWeight: '700', color: Colors.foreground },
   reportMeta: { flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 4 },
-  reportDate: { fontSize: 10, color: Colors.textDisabled, marginRight: 8 },
+  reportDate: { fontSize: 10, color: Colors.mutedForeground, marginRight: 8 },
   reportActions: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   statusBadge: {
     flexDirection: 'row', alignItems: 'center', gap: 4,
@@ -210,14 +210,14 @@ const styles = StyleSheet.create({
   },
   statusText: { fontSize: 9, fontWeight: '800', letterSpacing: 0.5 },
   downloadBtn: {
-    borderWidth: 1, borderColor: `${Colors.electricBlue}40`, borderRadius: 6,
+    borderWidth: 1, borderColor: `${Colors.primary}40`, borderRadius: 6,
     padding: 8,
   },
 
   emptyCard: {
-    backgroundColor: Colors.backgroundCard, borderRadius: 12, borderWidth: 2,
+    backgroundColor: Colors.card, borderRadius: 0, borderWidth: 2,
     borderColor: Colors.border, padding: 40, alignItems: 'center', marginTop: 20,
   },
-  emptyTitle: { fontSize: 14, fontWeight: '900', color: Colors.textPrimary, marginTop: 12, letterSpacing: 2 },
-  emptySubtitle: { fontSize: 12, color: Colors.textMuted, marginTop: 4 },
+  emptyTitle: { fontSize: 14, fontWeight: '900', color: Colors.foreground, marginTop: 12, letterSpacing: 2 },
+  emptySubtitle: { fontSize: 12, color: Colors.mutedForeground, marginTop: 4 },
 });

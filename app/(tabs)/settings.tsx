@@ -33,25 +33,25 @@ export default function SettingsScreen() {
     {
       title: 'ACCOUNT',
       items: [
-        { label: 'Email', value: user?.email || '', icon: <User size={18} color={Colors.electricBlue} />, action: null },
-        { label: 'Billing & Subscription', value: '', icon: <CreditCard size={18} color={Colors.acidGreen} />, action: () => router.push('/settings/billing' as never) },
-        { label: 'Team Management', value: '', icon: <Users size={18} color={Colors.hotPink} />, action: () => router.push('/settings/team' as never) },
-        { label: 'API Keys', value: '', icon: <Key size={18} color={Colors.warningAmber} />, action: () => router.push('/settings/api-keys' as never) },
+        { label: 'Email', value: user?.email || '', icon: <User size={18} color={Colors.primary} />, action: null },
+        { label: 'Billing & Subscription', value: '', icon: <CreditCard size={18} color={Colors.primary} />, action: () => router.push('/settings/billing' as never) },
+        { label: 'Team Management', value: '', icon: <Users size={18} color={Colors.pink} />, action: () => router.push('/settings/team' as never) },
+        { label: 'API Keys', value: '', icon: <Key size={18} color={Colors.yellow} />, action: () => router.push('/settings/api-keys' as never) },
       ],
     },
     {
       title: 'NOTIFICATIONS',
       items: [
-        { label: 'Alert Preferences', value: '', icon: <Bell size={18} color={Colors.electricBlue} />, action: null },
-        { label: 'Integrations', value: 'Slack, Discord, Webhook', icon: <Shield size={18} color={Colors.acidGreen} />, action: () => router.push('/(tabs)/sites' as never) },
+        { label: 'Alert Preferences', value: '', icon: <Bell size={18} color={Colors.primary} />, action: null },
+        { label: 'Integrations', value: 'Slack, Discord, Webhook', icon: <Shield size={18} color={Colors.primary} />, action: () => router.push('/(tabs)/sites' as never) },
       ],
     },
     {
       title: 'SYSTEM',
       items: [
         { label: 'Version', value: '1.0.0', icon: null, action: null },
-        { label: 'Terms of Service', value: '', icon: <ExternalLink size={14} color={Colors.textMuted} />, action: () => Linking.openURL('https://shieldscan.io/terms') },
-        { label: 'Privacy Policy', value: '', icon: <ExternalLink size={14} color={Colors.textMuted} />, action: () => Linking.openURL('https://shieldscan.io/privacy') },
+        { label: 'Terms of Service', value: '', icon: <ExternalLink size={14} color={Colors.mutedForeground} />, action: () => Linking.openURL('https://shieldscan.io/terms') },
+        { label: 'Privacy Policy', value: '', icon: <ExternalLink size={14} color={Colors.mutedForeground} />, action: () => Linking.openURL('https://shieldscan.io/privacy') },
       ],
     },
   ];
@@ -82,7 +82,7 @@ export default function SettingsScreen() {
                 </View>
                 <View style={styles.rowRight}>
                   {item.value ? <Text style={styles.rowValue}>{item.value}</Text> : null}
-                  {item.action && <ChevronRight size={14} color={Colors.textDisabled} />}
+                  {item.action && <ChevronRight size={14} color={Colors.mutedForeground} />}
                 </View>
               </TouchableOpacity>
             ))}
@@ -91,7 +91,7 @@ export default function SettingsScreen() {
       ))}
 
       <TouchableOpacity style={styles.signOutButton} onPress={handleSignOut} activeOpacity={0.7}>
-        <LogOut size={18} color={Colors.danger} />
+        <LogOut size={18} color={Colors.destructive} />
         <Text style={styles.signOutText}>SIGN OUT</Text>
       </TouchableOpacity>
 
@@ -101,13 +101,13 @@ export default function SettingsScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: Colors.backgroundDark },
-  headerLabel: { fontSize: 10, color: Colors.warningAmber, letterSpacing: 3, fontWeight: '700' },
-  title: { fontSize: 32, fontWeight: '900', color: Colors.textPrimary, letterSpacing: 2, marginBottom: 24 },
+  container: { flex: 1, backgroundColor: Colors.background },
+  headerLabel: { fontSize: 10, color: Colors.yellow, letterSpacing: 3, fontWeight: '700' },
+  title: { fontSize: 32, fontWeight: '900', color: Colors.foreground, letterSpacing: 2, marginBottom: 24 },
   section: { marginBottom: 24 },
-  sectionTitle: { fontSize: 10, fontWeight: '800', color: Colors.textMuted, letterSpacing: 2, marginBottom: 8 },
+  sectionTitle: { fontSize: 10, fontWeight: '800', color: Colors.mutedForeground, letterSpacing: 2, marginBottom: 8 },
   sectionCard: {
-    backgroundColor: Colors.backgroundCard, borderRadius: 12, borderWidth: 2,
+    backgroundColor: Colors.card, borderRadius: 0, borderWidth: 2,
     borderColor: Colors.border, overflow: 'hidden',
   },
   row: {
@@ -115,17 +115,17 @@ const styles = StyleSheet.create({
   },
   rowBorder: { borderBottomWidth: 1, borderBottomColor: Colors.border },
   rowLeft: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  rowLabel: { fontSize: 14, color: Colors.textPrimary, fontWeight: '600' },
+  rowLabel: { fontSize: 14, color: Colors.foreground, fontWeight: '600' },
   rowRight: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  rowValue: { fontSize: 12, color: Colors.textMuted, fontFamily: Platform.OS === 'ios' ? 'Menlo' : 'monospace' },
+  rowValue: { fontSize: 12, color: Colors.mutedForeground, fontFamily: Platform.OS === 'ios' ? 'Menlo' : 'monospace' },
   signOutButton: {
-    borderWidth: 2, borderColor: Colors.danger, borderRadius: 12,
+    borderWidth: 2, borderColor: Colors.destructive, borderRadius: 0,
     paddingVertical: 16, alignItems: 'center', marginTop: 8,
     flexDirection: 'row', justifyContent: 'center', gap: 8,
   },
-  signOutText: { color: Colors.danger, fontSize: 14, fontWeight: '900', letterSpacing: 2 },
+  signOutText: { color: Colors.destructive, fontSize: 14, fontWeight: '900', letterSpacing: 2 },
   footer: {
-    fontSize: 10, color: Colors.textDisabled, textAlign: 'center',
+    fontSize: 10, color: Colors.mutedForeground, textAlign: 'center',
     marginTop: 24, letterSpacing: 2, fontWeight: '700',
   },
 });

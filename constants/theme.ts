@@ -1,76 +1,76 @@
-// Shield Scan - Y2K ACID CYBERPUNK Theme
-// Dark, bold, neon-drenched hacker aesthetic
+// Shield Scan - MINT & BLACK Design System
+// Acid mint on void black. Bold. Sharp. Cyberpunk.
+// Matched 1:1 from shield-scan-web globals.css
 
 export const Colors = {
-  // Backgrounds
-  backgroundDark: '#0A0F1C',
-  backgroundCard: '#0D1229',
-  backgroundElevated: '#131A2E',
-  backgroundInput: '#080C18',
+  // Backgrounds - Void Black
+  background: '#050505',
+  card: '#0a0a0a',
+  muted: '#0e0e0e',
+  popover: '#0c0c0c',
+  sidebar: '#080808',
+  input: '#1a1a1a',
 
-  // Neon Accents
-  electricBlue: '#00D4FF',
-  acidGreen: '#00FF66',
-  hotPink: '#FF0066',
-  warningAmber: '#FFB800',
+  // Primary - Acid Mint
+  primary: '#00ffcc',
+  primaryHover: '#00e6b8',
+  primaryLight: 'rgba(0, 255, 204, 0.08)',
+  primaryDark: '#00cca3',
+  primaryForeground: '#050505',
 
-  // Brand - electric blue primary
-  primary: '#00D4FF',
-  primaryDark: '#00A3CC',
-  accent: '#00FF66',
-  warning: '#FFB800',
-  danger: '#FF0044',
-  info: '#00D4FF',
-
-  // Severity
-  severityCritical: '#FF0044',
-  severityHigh: '#FF6600',
-  severityMedium: '#FFB800',
-  severityLow: '#00D4FF',
-  severityInfo: '#666666',
-
-  // Security score colors
-  scoreA: '#00FF66',
-  scoreB: '#00D4FF',
-  scoreC: '#FFB800',
-  scoreD: '#FF6600',
-  scoreF: '#FF0044',
+  // Supporting accents (used sparingly)
+  pink: '#ff0080',
+  purple: '#8b00ff',
+  yellow: '#ccff00',
 
   // Text
-  textPrimary: '#F0F4FF',
-  textSecondary: '#B8C4E0',
-  textMuted: '#6B7A9E',
-  textDisabled: '#3A4563',
+  foreground: '#f0f0f0',
+  mutedForeground: '#707070',
+  sidebarForeground: '#707070',
+  cardForeground: '#f0f0f0',
 
   // Borders
-  border: '#1A2240',
-  borderLight: '#243052',
-  borderFocus: '#00D4FF',
-  borderGlow: '#00D4FF40',
+  border: '#1a1a1a',
+  ring: '#00ffcc',
 
-  // Status
-  statusActive: '#00FF66',
-  statusInactive: '#3A4563',
-  statusPending: '#FFB800',
-  statusCritical: '#FF0044',
-  statusHigh: '#FF6600',
-  statusMedium: '#FFB800',
-  statusLow: '#00D4FF',
-  statusInfo: '#666666',
+  // Destructive
+  destructive: '#ff003c',
 
-  // Glow overlays
-  glowBlue: '#00D4FF20',
-  glowGreen: '#00FF6620',
-  glowPink: '#FF006620',
-  glowAmber: '#FFB80020',
+  // Severity
+  severityCritical: '#ff003c',
+  severityHigh: '#ff0080',
+  severityMedium: '#ccff00',
+  severityLow: '#00ffcc',
+  severityInfo: '#555555',
+
+  severityCriticalBg: 'rgba(255, 0, 60, 0.10)',
+  severityHighBg: 'rgba(255, 0, 128, 0.10)',
+  severityMediumBg: 'rgba(204, 255, 0, 0.10)',
+  severityLowBg: 'rgba(0, 255, 204, 0.10)',
+  severityInfoBg: 'rgba(85, 85, 85, 0.08)',
+
+  // Score
+  scoreGood: '#00ffcc',
+  scoreWarning: '#ccff00',
+  scoreDanger: '#ff003c',
+
+  // Chart
+  chart1: '#00ffcc',
+  chart2: '#ff0080',
+  chart3: '#8b00ff',
+  chart4: '#ccff00',
+  chart5: '#ff003c',
+};
+
+// SHARP - 0px radius everywhere, matching web
+export const Radius = {
+  none: 0,
 };
 
 export function getScoreColor(score: number): string {
-  if (score >= 90) return Colors.scoreA;
-  if (score >= 75) return Colors.scoreB;
-  if (score >= 60) return Colors.scoreC;
-  if (score >= 40) return Colors.scoreD;
-  return Colors.scoreF;
+  if (score >= 70) return Colors.scoreGood;
+  if (score >= 40) return Colors.scoreWarning;
+  return Colors.scoreDanger;
 }
 
 export function getScoreGrade(score: number): string {
@@ -88,43 +88,46 @@ export function getSeverityColor(severity: string): string {
     case 'medium': return Colors.severityMedium;
     case 'low': return Colors.severityLow;
     case 'info': return Colors.severityInfo;
-    default: return Colors.textMuted;
+    default: return Colors.mutedForeground;
   }
 }
 
-export function getSeverityLabel(severity: string): string {
-  return severity.toUpperCase();
+export function getSeverityBg(severity: string): string {
+  switch (severity.toLowerCase()) {
+    case 'critical': return Colors.severityCriticalBg;
+    case 'high': return Colors.severityHighBg;
+    case 'medium': return Colors.severityMediumBg;
+    case 'low': return Colors.severityLowBg;
+    case 'info': return Colors.severityInfoBg;
+    default: return 'rgba(85, 85, 85, 0.08)';
+  }
 }
 
 export function getStatusColor(status: string): string {
   switch (status.toLowerCase()) {
-    case 'new': return Colors.electricBlue;
-    case 'acknowledged': return Colors.warningAmber;
-    case 'resolved': return Colors.acidGreen;
-    case 'dismissed': return Colors.textMuted;
-    case 'completed': return Colors.acidGreen;
-    case 'running': return Colors.electricBlue;
-    case 'pending': return Colors.warningAmber;
-    case 'failed': return Colors.danger;
-    default: return Colors.textMuted;
+    case 'completed': case 'success': case 'active': case 'resolved': return Colors.primary;
+    case 'running': case 'in_progress': case 'pending': return Colors.yellow;
+    case 'failed': case 'error': return Colors.destructive;
+    case 'dismissed': return Colors.mutedForeground;
+    default: return Colors.mutedForeground;
   }
 }
 
 export function formatDate(dateStr: string): string {
-  if (!dateStr) return '--';
-  const d = new Date(dateStr);
-  return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  try {
+    return new Date(dateStr).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  } catch { return dateStr; }
 }
 
 export function formatRelativeTime(dateStr: string): string {
-  if (!dateStr) return '--';
-  const d = new Date(dateStr);
-  const now = new Date();
-  const diffMs = d.getTime() - now.getTime();
-  const diffMins = Math.round(diffMs / 60000);
-  if (Math.abs(diffMins) < 60) return `${Math.abs(diffMins)}m ${diffMs > 0 ? 'from now' : 'ago'}`;
-  const diffHours = Math.round(diffMins / 60);
-  if (Math.abs(diffHours) < 24) return `${Math.abs(diffHours)}h ${diffMs > 0 ? 'from now' : 'ago'}`;
-  const diffDays = Math.round(diffHours / 24);
-  return `${Math.abs(diffDays)}d ${diffMs > 0 ? 'from now' : 'ago'}`;
+  try {
+    const diff = Date.now() - new Date(dateStr).getTime();
+    const mins = Math.floor(diff / 60000);
+    if (mins < 1) return 'just now';
+    if (mins < 60) return `${mins}m ago`;
+    const hrs = Math.floor(mins / 60);
+    if (hrs < 24) return `${hrs}h ago`;
+    const days = Math.floor(hrs / 24);
+    return `${days}d ago`;
+  } catch { return dateStr; }
 }
