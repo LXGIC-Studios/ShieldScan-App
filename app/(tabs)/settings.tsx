@@ -50,8 +50,8 @@ export default function SettingsScreen() {
       title: 'SYSTEM',
       items: [
         { label: 'Version', value: '1.0.0', icon: null, action: null },
-        { label: 'Terms of Service', value: '', icon: <ExternalLink size={14} color={Colors.mutedForeground} />, action: () => Linking.openURL('https://shieldscan.io/terms') },
-        { label: 'Privacy Policy', value: '', icon: <ExternalLink size={14} color={Colors.mutedForeground} />, action: () => Linking.openURL('https://shieldscan.io/privacy') },
+        { label: 'Terms of Service', value: '', icon: <ExternalLink size={14} color={Colors.muted} />, action: () => Linking.openURL('https://shieldscan.io/terms') },
+        { label: 'Privacy Policy', value: '', icon: <ExternalLink size={14} color={Colors.muted} />, action: () => Linking.openURL('https://shieldscan.io/privacy') },
       ],
     },
   ];
@@ -82,7 +82,7 @@ export default function SettingsScreen() {
                 </View>
                 <View style={styles.rowRight}>
                   {item.value ? <Text style={styles.rowValue}>{item.value}</Text> : null}
-                  {item.action && <ChevronRight size={14} color={Colors.mutedForeground} />}
+                  {item.action && <ChevronRight size={14} color={Colors.muted} />}
                 </View>
               </TouchableOpacity>
             ))}
@@ -105,9 +105,9 @@ const styles = StyleSheet.create({
   headerLabel: { fontSize: 10, color: Colors.yellow, letterSpacing: 3, fontWeight: '700' },
   title: { fontSize: 32, fontWeight: '900', color: Colors.foreground, letterSpacing: 2, marginBottom: 24 },
   section: { marginBottom: 24 },
-  sectionTitle: { fontSize: 10, fontWeight: '800', color: Colors.mutedForeground, letterSpacing: 2, marginBottom: 8 },
+  sectionTitle: { fontSize: 10, fontWeight: '800', color: Colors.muted, letterSpacing: 2, marginBottom: 8 },
   sectionCard: {
-    backgroundColor: Colors.card, borderRadius: 0, borderWidth: 2,
+    backgroundColor: Colors.background, borderRadius: 0, borderWidth: 2,
     borderColor: Colors.border, overflow: 'hidden',
   },
   row: {
@@ -117,7 +117,7 @@ const styles = StyleSheet.create({
   rowLeft: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   rowLabel: { fontSize: 14, color: Colors.foreground, fontWeight: '600' },
   rowRight: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  rowValue: { fontSize: 12, color: Colors.mutedForeground, fontFamily: Platform.OS === 'ios' ? 'Menlo' : 'monospace' },
+  rowValue: { fontSize: 12, color: Colors.muted, fontFamily: Platform.OS === 'ios' ? 'Menlo' : 'monospace' },
   signOutButton: {
     borderWidth: 2, borderColor: Colors.destructive, borderRadius: 0,
     paddingVertical: 16, alignItems: 'center', marginTop: 8,
@@ -125,7 +125,7 @@ const styles = StyleSheet.create({
   },
   signOutText: { color: Colors.destructive, fontSize: 14, fontWeight: '900', letterSpacing: 2 },
   footer: {
-    fontSize: 10, color: Colors.mutedForeground, textAlign: 'center',
+    fontSize: 10, color: Colors.muted, textAlign: 'center',
     marginTop: 24, letterSpacing: 2, fontWeight: '700',
   },
 });

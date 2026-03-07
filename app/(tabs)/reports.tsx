@@ -93,7 +93,7 @@ export default function ReportsScreen() {
       case 'ready': return { color: Colors.primary, borderColor: `${Colors.primary}40` };
       case 'generating': return { color: Colors.yellow, borderColor: `${Colors.yellow}40` };
       case 'failed': return { color: Colors.destructive, borderColor: `${Colors.destructive}40` };
-      default: return { color: Colors.mutedForeground, borderColor: Colors.border };
+      default: return { color: Colors.muted, borderColor: Colors.border };
     }
   };
 
@@ -136,7 +136,7 @@ export default function ReportsScreen() {
         </View>
       ) : reports.length === 0 ? (
         <View style={styles.emptyCard}>
-          <FileText size={32} color={Colors.mutedForeground} />
+          <FileText size={32} color={Colors.muted} />
           <Text style={styles.emptyTitle}>NO REPORTS</Text>
           <Text style={styles.emptySubtitle}>Generate your first security report</Text>
         </View>
@@ -152,9 +152,9 @@ export default function ReportsScreen() {
                 <View style={{ flex: 1 }}>
                   <Text style={styles.reportName}>{report.site_name} - Security Report</Text>
                   <View style={styles.reportMeta}>
-                    <Calendar size={10} color={Colors.mutedForeground} />
+                    <Calendar size={10} color={Colors.muted} />
                     <Text style={styles.reportDate}>{formatDate(report.generated_at)}</Text>
-                    <Globe size={10} color={Colors.mutedForeground} />
+                    <Globe size={10} color={Colors.muted} />
                     <Text style={styles.reportDate}>{report.site_name}</Text>
                   </View>
                 </View>
@@ -195,14 +195,14 @@ const styles = StyleSheet.create({
   genButtonText: { color: '#000', fontWeight: '900', fontSize: 12, letterSpacing: 1 },
 
   reportCard: {
-    backgroundColor: Colors.card, borderRadius: 0, borderWidth: 2,
+    backgroundColor: Colors.background, borderRadius: 0, borderWidth: 2,
     borderColor: Colors.border, padding: 14, marginBottom: 10,
   },
   reportLeft: { flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 10 },
   reportIcon: { width: 40, height: 40, borderRadius: 0, alignItems: 'center', justifyContent: 'center' },
   reportName: { fontSize: 13, fontWeight: '700', color: Colors.foreground },
   reportMeta: { flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 4 },
-  reportDate: { fontSize: 10, color: Colors.mutedForeground, marginRight: 8 },
+  reportDate: { fontSize: 10, color: Colors.muted, marginRight: 8 },
   reportActions: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   statusBadge: {
     flexDirection: 'row', alignItems: 'center', gap: 4,
@@ -215,9 +215,9 @@ const styles = StyleSheet.create({
   },
 
   emptyCard: {
-    backgroundColor: Colors.card, borderRadius: 0, borderWidth: 2,
+    backgroundColor: Colors.background, borderRadius: 0, borderWidth: 2,
     borderColor: Colors.border, padding: 40, alignItems: 'center', marginTop: 20,
   },
   emptyTitle: { fontSize: 14, fontWeight: '900', color: Colors.foreground, marginTop: 12, letterSpacing: 2 },
-  emptySubtitle: { fontSize: 12, color: Colors.mutedForeground, marginTop: 4 },
+  emptySubtitle: { fontSize: 12, color: Colors.muted, marginTop: 4 },
 });

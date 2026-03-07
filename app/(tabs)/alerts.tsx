@@ -151,7 +151,7 @@ export default function AlertsScreen() {
             <Text style={[styles.bulkBtnText, { color: Colors.primary }]}>RESOLVE</Text>
           </TouchableOpacity>
           <TouchableOpacity style={styles.bulkBtn} onPress={() => handleBulkAction('dismissed')}>
-            <Text style={[styles.bulkBtnText, { color: Colors.mutedForeground }]}>DISMISS</Text>
+            <Text style={[styles.bulkBtnText, { color: Colors.muted }]}>DISMISS</Text>
           </TouchableOpacity>
         </View>
       )}
@@ -169,7 +169,7 @@ export default function AlertsScreen() {
         </View>
       ) : alerts.length === 0 ? (
         <View style={styles.emptyCard}>
-          <Bell size={32} color={Colors.mutedForeground} />
+          <Bell size={32} color={Colors.muted} />
           <Text style={styles.emptyTitle}>ALL CLEAR</Text>
           <Text style={styles.emptySubtitle}>No alerts match your current filters</Text>
         </View>
@@ -211,7 +211,7 @@ export default function AlertsScreen() {
                 <Text style={styles.alertDate}>{formatDate(alert.created_at)}</Text>
               </View>
             </View>
-            <ChevronRight size={14} color={Colors.mutedForeground} />
+            <ChevronRight size={14} color={Colors.muted} />
           </TouchableOpacity>
         ))
       )}
@@ -249,11 +249,11 @@ const styles = StyleSheet.create({
   // Filters
   filterRow: { flexDirection: 'row', marginBottom: 12 },
   filterChip: {
-    backgroundColor: Colors.card, borderWidth: 2, borderColor: Colors.border,
+    backgroundColor: Colors.background, borderWidth: 2, borderColor: Colors.border,
     borderRadius: 0, paddingHorizontal: 14, paddingVertical: 8, marginRight: 8,
   },
   filterChipActive: { backgroundColor: `${Colors.primary}15`, borderColor: Colors.primary },
-  filterText: { color: Colors.mutedForeground, fontSize: 10, fontWeight: '800', letterSpacing: 1 },
+  filterText: { color: Colors.muted, fontSize: 10, fontWeight: '800', letterSpacing: 1 },
   filterTextActive: { color: Colors.primary },
 
   sevFilterRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginBottom: 16 },
@@ -263,12 +263,12 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10, paddingVertical: 6,
   },
   sevDot: { width: 6, height: 6, borderRadius: 3 },
-  sevChipText: { fontSize: 9, fontWeight: '800', color: Colors.mutedForeground, letterSpacing: 1 },
+  sevChipText: { fontSize: 9, fontWeight: '800', color: Colors.muted, letterSpacing: 1 },
 
   // Bulk actions
   bulkBar: {
     flexDirection: 'row', alignItems: 'center', gap: 8,
-    backgroundColor: Colors.card, borderWidth: 2, borderColor: Colors.primary,
+    backgroundColor: Colors.background, borderWidth: 2, borderColor: Colors.primary,
     borderRadius: 0, padding: 10, marginBottom: 12,
   },
   bulkCount: { fontSize: 10, color: Colors.primary, fontWeight: '800', letterSpacing: 1, flex: 1 },
@@ -277,7 +277,7 @@ const styles = StyleSheet.create({
 
   // Alert card
   alertCard: {
-    backgroundColor: Colors.card, borderRadius: 0, borderWidth: 2,
+    backgroundColor: Colors.background, borderRadius: 0, borderWidth: 2,
     borderColor: Colors.border, padding: 14, flexDirection: 'row',
     alignItems: 'center', gap: 10, marginBottom: 8,
   },
@@ -289,22 +289,22 @@ const styles = StyleSheet.create({
   statusBadge: { borderWidth: 2, borderRadius: 4, paddingHorizontal: 6, paddingVertical: 2 },
   statusText: { fontSize: 8, fontWeight: '800', letterSpacing: 0.5 },
   alertTitle: { fontSize: 14, fontWeight: '700', color: Colors.foreground, marginBottom: 2 },
-  alertDesc: { fontSize: 12, color: Colors.mutedForeground, lineHeight: 16, marginBottom: 6 },
+  alertDesc: { fontSize: 12, color: Colors.muted, lineHeight: 16, marginBottom: 6 },
   alertFooter: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  alertSite: { fontSize: 10, color: Colors.mutedForeground, fontWeight: '600' },
+  alertSite: { fontSize: 10, color: Colors.muted, fontWeight: '600' },
   alertCve: {
     fontSize: 9, color: Colors.primary, fontWeight: '700',
     fontFamily: Platform.OS === 'ios' ? 'Menlo' : 'monospace',
   },
-  alertDate: { fontSize: 10, color: Colors.mutedForeground },
+  alertDate: { fontSize: 10, color: Colors.muted },
 
   // Empty
   emptyCard: {
-    backgroundColor: Colors.card, borderRadius: 0, borderWidth: 2,
+    backgroundColor: Colors.background, borderRadius: 0, borderWidth: 2,
     borderColor: Colors.border, padding: 40, alignItems: 'center', marginTop: 20,
   },
   emptyTitle: { fontSize: 14, fontWeight: '900', color: Colors.foreground, marginTop: 12, letterSpacing: 2 },
-  emptySubtitle: { fontSize: 12, color: Colors.mutedForeground, marginTop: 4 },
+  emptySubtitle: { fontSize: 12, color: Colors.muted, marginTop: 4 },
   retryBtn: { marginTop: 12, borderWidth: 2, borderColor: Colors.destructive, borderRadius: 6, paddingHorizontal: 20, paddingVertical: 8 },
   retryText: { color: Colors.destructive, fontWeight: '800', letterSpacing: 2, fontSize: 11 },
 
@@ -317,7 +317,7 @@ const styles = StyleSheet.create({
   pageBtnDisabled: { opacity: 0.3 },
   pageBtnText: { color: Colors.primary, fontSize: 11, fontWeight: '800', letterSpacing: 1 },
   pageInfo: {
-    color: Colors.mutedForeground, fontSize: 12, fontWeight: '700',
+    color: Colors.muted, fontSize: 12, fontWeight: '700',
     fontFamily: Platform.OS === 'ios' ? 'Menlo' : 'monospace',
   },
 });

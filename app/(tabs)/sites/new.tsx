@@ -48,13 +48,13 @@ export default function NewSiteScreen() {
         <View style={styles.inputGroup}>
           <Text style={styles.label}>WEBSITE URL</Text>
           <View style={styles.inputWrap}>
-            <Globe size={16} color={Colors.mutedForeground} />
+            <Globe size={16} color={Colors.muted} />
             <TextInput
               style={styles.input}
               value={url}
               onChangeText={setUrl}
               placeholder="https://example.com"
-              placeholderTextColor={Colors.mutedForeground}
+              placeholderTextColor={Colors.muted}
               autoCapitalize="none"
               autoCorrect={false}
               keyboardType="url"
@@ -69,7 +69,7 @@ export default function NewSiteScreen() {
             value={name}
             onChangeText={setName}
             placeholder="My Website"
-            placeholderTextColor={Colors.mutedForeground}
+            placeholderTextColor={Colors.muted}
           />
         </View>
 
@@ -80,7 +80,7 @@ export default function NewSiteScreen() {
             value={description}
             onChangeText={setDescription}
             placeholder="Brief description..."
-            placeholderTextColor={Colors.mutedForeground}
+            placeholderTextColor={Colors.muted}
             multiline
           />
         </View>
@@ -110,13 +110,13 @@ const styles = StyleSheet.create({
   backBtn: { flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 16 },
   backText: { color: Colors.primary, fontSize: 12, fontWeight: '700', letterSpacing: 1 },
   title: { fontSize: 28, fontWeight: '900', color: Colors.foreground, letterSpacing: 2 },
-  subtitle: { fontSize: 12, color: Colors.mutedForeground, marginTop: 4, marginBottom: 24 },
+  subtitle: { fontSize: 12, color: Colors.muted, marginTop: 4, marginBottom: 24 },
   card: {
-    backgroundColor: Colors.card, borderRadius: 0, borderWidth: 2,
+    backgroundColor: Colors.background, borderRadius: 0, borderWidth: 2,
     borderColor: Colors.border, padding: 24,
   },
   inputGroup: { marginBottom: 20 },
-  label: { fontSize: 10, fontWeight: '800', color: Colors.mutedForeground, letterSpacing: 2, marginBottom: 8 },
+  label: { fontSize: 10, fontWeight: '800', color: Colors.muted, letterSpacing: 2, marginBottom: 8 },
   inputWrap: {
     flexDirection: 'row', alignItems: 'center', gap: 10,
     backgroundColor: Colors.input, borderWidth: 2, borderColor: Colors.border,

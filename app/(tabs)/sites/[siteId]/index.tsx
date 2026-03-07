@@ -96,11 +96,11 @@ export default function SiteDetailScreen() {
 
   const score = (site.security_score as number) || 0;
   const tabs: { key: TabKey; label: string; icon: React.ReactNode }[] = [
-    { key: 'overview', label: 'OVERVIEW', icon: <BarChart3 size={14} color={activeTab === 'overview' ? Colors.primary : Colors.mutedForeground} /> },
-    { key: 'scans', label: 'SCANS', icon: <Scan size={14} color={activeTab === 'scans' ? Colors.primary : Colors.mutedForeground} /> },
-    { key: 'alerts', label: 'ALERTS', icon: <Bell size={14} color={activeTab === 'alerts' ? Colors.primary : Colors.mutedForeground} /> },
-    { key: 'tech', label: 'TECH', icon: <Cpu size={14} color={activeTab === 'tech' ? Colors.primary : Colors.mutedForeground} /> },
-    { key: 'settings', label: 'CONFIG', icon: <Settings size={14} color={activeTab === 'settings' ? Colors.primary : Colors.mutedForeground} /> },
+    { key: 'overview', label: 'OVERVIEW', icon: <BarChart3 size={14} color={activeTab === 'overview' ? Colors.primary : Colors.muted} /> },
+    { key: 'scans', label: 'SCANS', icon: <Scan size={14} color={activeTab === 'scans' ? Colors.primary : Colors.muted} /> },
+    { key: 'alerts', label: 'ALERTS', icon: <Bell size={14} color={activeTab === 'alerts' ? Colors.primary : Colors.muted} /> },
+    { key: 'tech', label: 'TECH', icon: <Cpu size={14} color={activeTab === 'tech' ? Colors.primary : Colors.muted} /> },
+    { key: 'settings', label: 'CONFIG', icon: <Settings size={14} color={activeTab === 'settings' ? Colors.primary : Colors.muted} /> },
   ];
 
   return (
@@ -273,7 +273,7 @@ export default function SiteDetailScreen() {
                     <Text style={styles.alertTitle} numberOfLines={1}>{alert.title as string}</Text>
                     <Text style={styles.alertMeta}>{(alert.severity as string || '').toUpperCase()}</Text>
                   </View>
-                  <ChevronRight size={14} color={Colors.mutedForeground} />
+                  <ChevronRight size={14} color={Colors.muted} />
                 </TouchableOpacity>
               ))}
             </View>
@@ -296,7 +296,7 @@ const styles = StyleSheet.create({
 
   // Header card
   headerCard: {
-    backgroundColor: Colors.card, borderRadius: 0, borderWidth: 2,
+    backgroundColor: Colors.background, borderRadius: 0, borderWidth: 2,
     padding: 24, alignItems: 'center', marginBottom: 16,
   },
   bigScore: {
@@ -308,7 +308,7 @@ const styles = StyleSheet.create({
   bigScoreGrade: { fontSize: 14, fontWeight: '800' },
   siteName: { fontSize: 22, fontWeight: '900', color: Colors.foreground, letterSpacing: 1 },
   urlRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 4 },
-  siteUrl: { fontSize: 12, color: Colors.mutedForeground, fontFamily: mono },
+  siteUrl: { fontSize: 12, color: Colors.muted, fontFamily: mono },
   verifiedBadge: {
     flexDirection: 'row', alignItems: 'center', gap: 4,
     backgroundColor: `${Colors.primary}15`, borderRadius: 4,
@@ -327,16 +327,16 @@ const styles = StyleSheet.create({
     flexDirection: 'row', alignItems: 'center', gap: 6,
     paddingHorizontal: 14, paddingVertical: 10, marginRight: 6,
     borderWidth: 2, borderColor: Colors.border, borderRadius: 0,
-    backgroundColor: Colors.card,
+    backgroundColor: Colors.background,
   },
   tabActive: { borderColor: Colors.primary, backgroundColor: `${Colors.primary}10` },
-  tabText: { fontSize: 10, fontWeight: '800', color: Colors.mutedForeground, letterSpacing: 1 },
+  tabText: { fontSize: 10, fontWeight: '800', color: Colors.muted, letterSpacing: 1 },
   tabTextActive: { color: Colors.primary },
 
   // Section
   section: { marginBottom: 24 },
   sectionHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 },
-  sectionLabel: { fontSize: 11, fontWeight: '800', color: Colors.mutedForeground, letterSpacing: 2, marginBottom: 12 },
+  sectionLabel: { fontSize: 11, fontWeight: '800', color: Colors.muted, letterSpacing: 2, marginBottom: 12 },
   seeAll: { fontSize: 11, color: Colors.primary, fontWeight: '700', letterSpacing: 1 },
 
   // Breakdown
@@ -349,30 +349,30 @@ const styles = StyleSheet.create({
   // Quick stats
   quickStatsRow: { flexDirection: 'row', gap: 10, marginBottom: 24 },
   quickStat: {
-    flex: 1, backgroundColor: Colors.card, borderRadius: 0,
+    flex: 1, backgroundColor: Colors.background, borderRadius: 0,
     borderWidth: 2, borderColor: Colors.border, padding: 14, alignItems: 'center',
   },
   quickStatValue: { fontSize: 16, fontWeight: '900', color: Colors.foreground, fontFamily: mono },
-  quickStatLabel: { fontSize: 9, color: Colors.mutedForeground, fontWeight: '700', letterSpacing: 1, marginTop: 4 },
+  quickStatLabel: { fontSize: 9, color: Colors.muted, fontWeight: '700', letterSpacing: 1, marginTop: 4 },
 
   // Scan rows
   scanRow: {
-    backgroundColor: Colors.card, borderRadius: 0, borderWidth: 2,
+    backgroundColor: Colors.background, borderRadius: 0, borderWidth: 2,
     borderColor: Colors.border, padding: 14, flexDirection: 'row',
     alignItems: 'center', gap: 12, marginBottom: 8,
   },
   scanDot: { width: 8, height: 8, borderRadius: 4 },
   scanDate: { fontSize: 12, color: Colors.foreground, fontWeight: '600' },
-  scanStatus: { fontSize: 10, color: Colors.mutedForeground, fontWeight: '700', letterSpacing: 1, marginTop: 2 },
+  scanStatus: { fontSize: 10, color: Colors.muted, fontWeight: '700', letterSpacing: 1, marginTop: 2 },
   scanScore: { fontSize: 18, fontWeight: '900', fontFamily: mono },
 
   // Alert rows
   alertRow: {
-    backgroundColor: Colors.card, borderRadius: 0, borderWidth: 2,
+    backgroundColor: Colors.background, borderRadius: 0, borderWidth: 2,
     borderColor: Colors.border, padding: 14, flexDirection: 'row',
     alignItems: 'center', gap: 12, marginBottom: 8,
   },
   sevBar: { width: 4, height: 32, borderRadius: 2 },
   alertTitle: { fontSize: 13, fontWeight: '700', color: Colors.foreground },
-  alertMeta: { fontSize: 10, color: Colors.mutedForeground, fontWeight: '700', letterSpacing: 1, marginTop: 2 },
+  alertMeta: { fontSize: 10, color: Colors.muted, fontWeight: '700', letterSpacing: 1, marginTop: 2 },
 });

@@ -51,18 +51,18 @@ export default function SignUpScreen() {
           <View style={styles.inputGroup}>
             <Text style={styles.label}>FULL NAME</Text>
             <View style={styles.inputWrap}>
-              <User size={16} color={Colors.mutedForeground} />
+              <User size={16} color={Colors.muted} />
               <TextInput style={styles.input} value={fullName} onChangeText={setFullName}
-                placeholder="John Doe" placeholderTextColor={Colors.mutedForeground} autoCapitalize="words" />
+                placeholder="John Doe" placeholderTextColor={Colors.muted} autoCapitalize="words" />
             </View>
           </View>
 
           <View style={styles.inputGroup}>
             <Text style={styles.label}>EMAIL</Text>
             <View style={styles.inputWrap}>
-              <Mail size={16} color={Colors.mutedForeground} />
+              <Mail size={16} color={Colors.muted} />
               <TextInput style={styles.input} value={email} onChangeText={setEmail}
-                placeholder="you@company.com" placeholderTextColor={Colors.mutedForeground}
+                placeholder="you@company.com" placeholderTextColor={Colors.muted}
                 keyboardType="email-address" autoCapitalize="none" autoCorrect={false} />
             </View>
           </View>
@@ -70,9 +70,9 @@ export default function SignUpScreen() {
           <View style={styles.inputGroup}>
             <Text style={styles.label}>PASSWORD</Text>
             <View style={styles.inputWrap}>
-              <Lock size={16} color={Colors.mutedForeground} />
+              <Lock size={16} color={Colors.muted} />
               <TextInput style={styles.input} value={password} onChangeText={setPassword}
-                placeholder="Min 8 characters" placeholderTextColor={Colors.mutedForeground} secureTextEntry />
+                placeholder="Min 8 characters" placeholderTextColor={Colors.muted} secureTextEntry />
             </View>
           </View>
 
@@ -101,9 +101,9 @@ const styles = StyleSheet.create({
   scroll: { flexGrow: 1, justifyContent: 'center', paddingHorizontal: 24 },
   logoContainer: { alignItems: 'center', marginBottom: 32 },
   logo: { fontSize: 24, fontWeight: '900', color: Colors.foreground, letterSpacing: 4, marginTop: 8 },
-  subtitle: { fontSize: 10, color: Colors.mutedForeground, marginTop: 4, letterSpacing: 3, fontWeight: '700' },
+  subtitle: { fontSize: 10, color: Colors.muted, marginTop: 4, letterSpacing: 3, fontWeight: '700' },
   card: {
-    backgroundColor: Colors.card, borderWidth: 2, borderColor: Colors.border,
+    backgroundColor: Colors.background, borderWidth: 2, borderColor: Colors.border,
     borderRadius: 0, padding: 28, maxWidth: 500, alignSelf: 'center', width: '100%',
   },
   errorBox: {
@@ -112,7 +112,7 @@ const styles = StyleSheet.create({
   },
   errorText: { fontSize: 12, color: Colors.destructive, textAlign: 'center', fontWeight: '700' },
   inputGroup: { marginBottom: 16 },
-  label: { fontSize: 10, fontWeight: '800', color: Colors.mutedForeground, marginBottom: 6, letterSpacing: 2 },
+  label: { fontSize: 10, fontWeight: '800', color: Colors.muted, marginBottom: 6, letterSpacing: 2 },
   inputWrap: {
     flexDirection: 'row', alignItems: 'center', gap: 10,
     backgroundColor: Colors.input, borderWidth: 2, borderColor: Colors.border,

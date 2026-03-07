@@ -32,7 +32,7 @@ const CATEGORY_COLORS: Record<string, string> = {
   database: Colors.yellow,
   hosting: '#95A5A6',
   security: Colors.primary,
-  other: Colors.mutedForeground,
+  other: Colors.muted,
 };
 
 export default function SiteTechScreen() {
@@ -84,7 +84,7 @@ export default function SiteTechScreen() {
         </View>
       ) : tech.length === 0 ? (
         <View style={styles.emptyCard}>
-          <Cpu size={32} color={Colors.mutedForeground} />
+          <Cpu size={32} color={Colors.muted} />
           <Text style={styles.emptyTitle}>NO TECH DETECTED</Text>
           <Text style={styles.emptySubtitle}>Run a scan to detect the technology stack</Text>
         </View>
@@ -109,7 +109,7 @@ export default function SiteTechScreen() {
           {/* By category */}
           {categories.map(cat => {
             const items = tech.filter(t => t.category === cat);
-            const catColor = CATEGORY_COLORS[cat] || Colors.mutedForeground;
+            const catColor = CATEGORY_COLORS[cat] || Colors.muted;
             return (
               <View key={cat} style={styles.categorySection}>
                 <View style={styles.catHeader}>
@@ -170,20 +170,20 @@ const styles = StyleSheet.create({
 
   statsRow: { flexDirection: 'row', gap: 10, marginBottom: 24 },
   statBox: {
-    flex: 1, backgroundColor: Colors.card, borderRadius: 0,
+    flex: 1, backgroundColor: Colors.background, borderRadius: 0,
     borderWidth: 2, borderColor: Colors.border, padding: 14, alignItems: 'center',
   },
   statValue: { fontSize: 22, fontWeight: '900', color: Colors.foreground, fontFamily: mono },
-  statLabel: { fontSize: 8, color: Colors.mutedForeground, fontWeight: '700', letterSpacing: 1, marginTop: 4 },
+  statLabel: { fontSize: 8, color: Colors.muted, fontWeight: '700', letterSpacing: 1, marginTop: 4 },
 
   categorySection: { marginBottom: 20 },
   catHeader: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 10 },
   catDot: { width: 8, height: 8, borderRadius: 4 },
-  catTitle: { fontSize: 11, fontWeight: '800', color: Colors.mutedForeground, letterSpacing: 2 },
-  catCount: { fontSize: 10, color: Colors.mutedForeground, fontFamily: mono },
+  catTitle: { fontSize: 11, fontWeight: '800', color: Colors.muted, letterSpacing: 2 },
+  catCount: { fontSize: 10, color: Colors.muted, fontFamily: mono },
 
   techCard: {
-    backgroundColor: Colors.card, borderRadius: 0, borderWidth: 2,
+    backgroundColor: Colors.background, borderRadius: 0, borderWidth: 2,
     borderColor: Colors.border, padding: 14, marginBottom: 8,
   },
   techTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
@@ -195,8 +195,8 @@ const styles = StyleSheet.create({
   },
   outdatedText: { fontSize: 8, color: Colors.yellow, fontWeight: '900', letterSpacing: 0.5 },
   techMeta: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 6 },
-  techVersion: { fontSize: 11, color: Colors.mutedForeground, fontFamily: mono },
-  techLatest: { fontSize: 10, color: Colors.mutedForeground },
+  techVersion: { fontSize: 11, color: Colors.muted, fontFamily: mono },
+  techLatest: { fontSize: 10, color: Colors.muted },
   cveBadge: {
     flexDirection: 'row', alignItems: 'center', gap: 4,
     backgroundColor: `${Colors.destructive}10`, borderRadius: 4,
@@ -206,12 +206,12 @@ const styles = StyleSheet.create({
   confidenceRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 8 },
   confidenceBar: { flex: 1, height: 4, backgroundColor: Colors.muted, borderRadius: 2, overflow: 'hidden' },
   confidenceFill: { height: '100%', backgroundColor: Colors.primary, borderRadius: 2 },
-  confidenceText: { fontSize: 10, color: Colors.mutedForeground, fontFamily: mono },
+  confidenceText: { fontSize: 10, color: Colors.muted, fontFamily: mono },
 
   emptyCard: {
-    backgroundColor: Colors.card, borderRadius: 0, borderWidth: 2,
+    backgroundColor: Colors.background, borderRadius: 0, borderWidth: 2,
     borderColor: Colors.border, padding: 40, alignItems: 'center', marginTop: 20,
   },
   emptyTitle: { fontSize: 14, fontWeight: '900', color: Colors.foreground, marginTop: 12, letterSpacing: 2 },
-  emptySubtitle: { fontSize: 12, color: Colors.mutedForeground, marginTop: 4, textAlign: 'center' },
+  emptySubtitle: { fontSize: 12, color: Colors.muted, marginTop: 4, textAlign: 'center' },
 });

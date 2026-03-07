@@ -94,13 +94,13 @@ export default function SitesScreen() {
       {/* Search + View Toggle */}
       <View style={styles.searchRow}>
         <View style={styles.searchBox}>
-          <Search size={16} color={Colors.mutedForeground} />
+          <Search size={16} color={Colors.muted} />
           <TextInput
             style={styles.searchInput}
             value={search}
             onChangeText={(t) => { setSearch(t); setPage(1); }}
             placeholder="Search sites..."
-            placeholderTextColor={Colors.mutedForeground}
+            placeholderTextColor={Colors.muted}
             autoCapitalize="none"
             autoCorrect={false}
           />
@@ -110,13 +110,13 @@ export default function SitesScreen() {
             style={[styles.viewBtn, viewMode === 'list' && styles.viewBtnActive]}
             onPress={() => setViewMode('list')}
           >
-            <List size={16} color={viewMode === 'list' ? Colors.primary : Colors.mutedForeground} />
+            <List size={16} color={viewMode === 'list' ? Colors.primary : Colors.muted} />
           </TouchableOpacity>
           <TouchableOpacity
             style={[styles.viewBtn, viewMode === 'grid' && styles.viewBtnActive]}
             onPress={() => setViewMode('grid')}
           >
-            <Grid3X3 size={16} color={viewMode === 'grid' ? Colors.primary : Colors.mutedForeground} />
+            <Grid3X3 size={16} color={viewMode === 'grid' ? Colors.primary : Colors.muted} />
           </TouchableOpacity>
         </View>
       </View>
@@ -134,7 +134,7 @@ export default function SitesScreen() {
         </View>
       ) : filtered.length === 0 ? (
         <View style={styles.emptyCard}>
-          <Globe size={32} color={Colors.mutedForeground} />
+          <Globe size={32} color={Colors.muted} />
           <Text style={styles.emptyTitle}>NO SITES DETECTED</Text>
           <Text style={styles.emptySubtitle}>Add your first website to start monitoring</Text>
           <TouchableOpacity
@@ -176,7 +176,7 @@ export default function SitesScreen() {
                   </Text>
                 )}
               </View>
-              <ChevronRight size={16} color={Colors.mutedForeground} />
+              <ChevronRight size={16} color={Colors.muted} />
             </View>
             <View style={styles.siteCardBottom}>
               <TouchableOpacity
@@ -264,20 +264,20 @@ const styles = StyleSheet.create({
   searchRow: { flexDirection: 'row', gap: 10, marginBottom: 16 },
   searchBox: {
     flex: 1, flexDirection: 'row', alignItems: 'center', gap: 8,
-    backgroundColor: Colors.card, borderWidth: 2, borderColor: Colors.border,
+    backgroundColor: Colors.background, borderWidth: 2, borderColor: Colors.border,
     borderRadius: 0, paddingHorizontal: 12,
   },
   searchInput: {
     flex: 1, color: Colors.foreground, fontSize: 14, paddingVertical: 12,
     fontFamily: Platform.OS === 'ios' ? 'Menlo' : 'monospace',
   },
-  viewToggle: { flexDirection: 'row', backgroundColor: Colors.card, borderRadius: 0, borderWidth: 2, borderColor: Colors.border },
+  viewToggle: { flexDirection: 'row', backgroundColor: Colors.background, borderRadius: 0, borderWidth: 2, borderColor: Colors.border },
   viewBtn: { padding: 12 },
   viewBtnActive: { backgroundColor: `${Colors.primary}15` },
 
   // Site card list
   siteCard: {
-    backgroundColor: Colors.card, borderRadius: 0, borderWidth: 2,
+    backgroundColor: Colors.background, borderRadius: 0, borderWidth: 2,
     borderColor: Colors.border, padding: 16, marginBottom: 10,
   },
   siteCardTop: { flexDirection: 'row', alignItems: 'center', gap: 12 },
@@ -289,8 +289,8 @@ const styles = StyleSheet.create({
   scoreValue: { fontSize: 18, fontWeight: '900', fontFamily: Platform.OS === 'ios' ? 'Menlo' : 'monospace' },
   siteNameRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   siteName: { fontSize: 15, fontWeight: '700', color: Colors.foreground },
-  siteUrl: { fontSize: 11, color: Colors.mutedForeground, marginTop: 2, fontFamily: Platform.OS === 'ios' ? 'Menlo' : 'monospace' },
-  lastScan: { fontSize: 10, color: Colors.mutedForeground, marginTop: 3 },
+  siteUrl: { fontSize: 11, color: Colors.muted, marginTop: 2, fontFamily: Platform.OS === 'ios' ? 'Menlo' : 'monospace' },
+  lastScan: { fontSize: 10, color: Colors.muted, marginTop: 3 },
   siteCardBottom: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 12 },
   scanBtn: {
     backgroundColor: `${Colors.primary}15`, borderWidth: 2,
@@ -305,7 +305,7 @@ const styles = StyleSheet.create({
   gridWrap: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
   gridCard: {
     width: '48%' as unknown as number, flexGrow: 1, flexBasis: '47%',
-    backgroundColor: Colors.card, borderRadius: 0, borderWidth: 2,
+    backgroundColor: Colors.background, borderRadius: 0, borderWidth: 2,
     borderColor: Colors.border, padding: 16, alignItems: 'center',
   },
   gridScoreCircle: {
@@ -315,7 +315,7 @@ const styles = StyleSheet.create({
   gridScoreText: { fontSize: 20, fontWeight: '900', fontFamily: Platform.OS === 'ios' ? 'Menlo' : 'monospace' },
   gridGradeText: { fontSize: 10, fontWeight: '700' },
   gridName: { fontSize: 13, fontWeight: '700', color: Colors.foreground, textAlign: 'center' },
-  gridUrl: { fontSize: 10, color: Colors.mutedForeground, marginTop: 2, textAlign: 'center' },
+  gridUrl: { fontSize: 10, color: Colors.muted, marginTop: 2, textAlign: 'center' },
   verifiedBadge: {
     flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 8,
     backgroundColor: `${Colors.primary}15`, borderRadius: 4,
@@ -331,15 +331,15 @@ const styles = StyleSheet.create({
   },
   pageBtnDisabled: { opacity: 0.3 },
   pageBtnText: { color: Colors.primary, fontSize: 11, fontWeight: '800', letterSpacing: 1 },
-  pageInfo: { color: Colors.mutedForeground, fontSize: 12, fontWeight: '700', fontFamily: Platform.OS === 'ios' ? 'Menlo' : 'monospace' },
+  pageInfo: { color: Colors.muted, fontSize: 12, fontWeight: '700', fontFamily: Platform.OS === 'ios' ? 'Menlo' : 'monospace' },
 
   // Empty
   emptyCard: {
-    backgroundColor: Colors.card, borderRadius: 0, borderWidth: 2,
+    backgroundColor: Colors.background, borderRadius: 0, borderWidth: 2,
     borderColor: Colors.border, padding: 40, alignItems: 'center', marginTop: 20,
   },
   emptyTitle: { fontSize: 14, fontWeight: '900', color: Colors.foreground, marginTop: 12, letterSpacing: 2 },
-  emptySubtitle: { fontSize: 12, color: Colors.mutedForeground, textAlign: 'center', marginTop: 4 },
+  emptySubtitle: { fontSize: 12, color: Colors.muted, textAlign: 'center', marginTop: 4 },
   emptyButton: {
     backgroundColor: Colors.primary, borderRadius: 0, flexDirection: 'row',
     alignItems: 'center', gap: 6, paddingHorizontal: 20, paddingVertical: 12, marginTop: 16,

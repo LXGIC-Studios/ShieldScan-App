@@ -80,7 +80,7 @@ export default function DashboardScreen() {
             <Text style={styles.statLabel}>AVG SCORE</Text>
             <ShieldCheck size={18} color={Colors.primary} />
           </View>
-          <Text style={[styles.statValue, { fontFamily: 'Menlo', color: avgScore > 0 ? getScoreColor(avgScore) : Colors.mutedForeground }]}>
+          <Text style={[styles.statValue, { fontFamily: 'Menlo', color: avgScore > 0 ? getScoreColor(avgScore) : Colors.muted }]}>
             {avgScore > 0 ? `${avgScore}` : '--'}<Text style={styles.statSuffix}>/100</Text>
           </Text>
           <Text style={styles.statSub}>Across all sites</Text>
@@ -140,7 +140,7 @@ export default function DashboardScreen() {
           <ActivityIndicator color={Colors.primary} style={{ marginTop: 24 }} />
         ) : sites.length === 0 ? (
           <View style={styles.emptyCard}>
-            <Globe size={40} color={Colors.mutedForeground} />
+            <Globe size={40} color={Colors.muted} />
             <Text style={styles.emptyTitle}>No sites monitored</Text>
             <Text style={styles.emptySubtitle}>Add your first website to begin scanning</Text>
             <TouchableOpacity style={styles.emptyBtn} onPress={() => router.push('/(tabs)/sites')}>
@@ -211,7 +211,7 @@ const styles = StyleSheet.create({
   // Stats - 2 column grid, color-blocked left border
   statsGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 24 },
   statCard: {
-    width: '48%', flexGrow: 1, backgroundColor: Colors.card, borderWidth: 2,
+    width: '48%', flexGrow: 1, backgroundColor: Colors.background, borderWidth: 2,
     borderColor: Colors.border, padding: 16,
   },
   statTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 },
@@ -233,37 +233,37 @@ const styles = StyleSheet.create({
   sevLabel: { fontSize: 8, fontWeight: '700', marginTop: 2, letterSpacing: 1 },
 
   // Chart placeholder
-  chartPlaceholder: { backgroundColor: Colors.card, borderWidth: 2, borderColor: Colors.border, padding: 20 },
+  chartPlaceholder: { backgroundColor: Colors.background, borderWidth: 2, borderColor: Colors.border, padding: 20 },
   chartBar: { flexDirection: 'row', alignItems: 'flex-end', gap: 8, height: 80, justifyContent: 'space-around' },
   bar: { flex: 1, minWidth: 20 },
   chartLabel: { fontSize: 10, color: '#404040', marginTop: 12, textAlign: 'center', letterSpacing: 1 },
 
   // Empty state
-  emptyCard: { backgroundColor: Colors.card, borderWidth: 2, borderColor: Colors.border, padding: 40, alignItems: 'center' },
+  emptyCard: { backgroundColor: Colors.background, borderWidth: 2, borderColor: Colors.border, padding: 40, alignItems: 'center' },
   emptyTitle: { fontSize: 16, fontWeight: '700', color: Colors.foreground, marginTop: 16, marginBottom: 4 },
-  emptySubtitle: { fontSize: 13, color: Colors.mutedForeground, textAlign: 'center', marginBottom: 20 },
+  emptySubtitle: { fontSize: 13, color: Colors.muted, textAlign: 'center', marginBottom: 20 },
   emptyBtn: { backgroundColor: Colors.primary, paddingHorizontal: 24, paddingVertical: 12 },
   emptyBtnText: { color: Colors.primaryForeground, fontWeight: '700', fontSize: 14 },
 
   // Site rows
   siteRow: {
-    backgroundColor: Colors.card, borderWidth: 2, borderColor: Colors.border,
+    backgroundColor: Colors.background, borderWidth: 2, borderColor: Colors.border,
     padding: 14, flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 6,
   },
   scoreCircle: { width: 44, height: 44, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
   scoreNum: { fontSize: 15, fontWeight: '900' },
   siteName: { fontSize: 14, fontWeight: '600', color: Colors.foreground },
-  siteUrl: { fontSize: 11, color: Colors.mutedForeground, marginTop: 2 },
+  siteUrl: { fontSize: 11, color: Colors.muted, marginTop: 2 },
   alertBadge: { backgroundColor: Colors.severityCriticalBg, borderWidth: 2, borderColor: 'rgba(255,0,60,0.2)', paddingHorizontal: 8, paddingVertical: 4 },
   alertBadgeText: { color: Colors.destructive, fontSize: 11, fontWeight: '700' },
 
   // Alert rows - color blocked left border
   alertRow: {
-    backgroundColor: Colors.card, borderWidth: 2, borderColor: Colors.border,
+    backgroundColor: Colors.background, borderWidth: 2, borderColor: Colors.border,
     padding: 14, flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 6,
   },
   alertTitle: { fontSize: 14, fontWeight: '600', color: Colors.foreground },
-  alertMeta: { fontSize: 11, color: Colors.mutedForeground, marginTop: 2 },
+  alertMeta: { fontSize: 11, color: Colors.muted, marginTop: 2 },
   sevBadge: { borderWidth: 1, paddingHorizontal: 8, paddingVertical: 3 },
   sevBadgeText: { fontSize: 9, fontWeight: '700', letterSpacing: 0.5 },
 });

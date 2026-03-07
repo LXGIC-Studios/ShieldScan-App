@@ -1,37 +1,27 @@
-// Shield Scan - MINT & BLACK Design System
-// Acid mint on void black. Bold. Sharp. Cyberpunk.
-// Matched 1:1 from shield-scan-web globals.css
+// Shield Scan - Premium Dark Tech
+// Clean, minimal, high contrast. NOT chunky cyberpunk.
+// Matched from actual rendered web app screenshots.
 
 export const Colors = {
-  // Backgrounds - Void Black
-  background: '#050505',
-  card: '#0a0a0a',
-  muted: '#0e0e0e',
-  popover: '#0c0c0c',
-  sidebar: '#080808',
-  input: '#1a1a1a',
+  // Backgrounds
+  background: '#000000',
+  card: '#000000',
+  input: '#000000',
+  elevated: '#0a0a0a',
 
-  // Primary - Acid Mint
-  primary: '#00ffcc',
-  primaryHover: '#00e6b8',
-  primaryLight: 'rgba(0, 255, 204, 0.08)',
-  primaryDark: '#00cca3',
-  primaryForeground: '#050505',
-
-  // Supporting accents (used sparingly)
-  pink: '#ff0080',
-  purple: '#8b00ff',
-  yellow: '#ccff00',
+  // Primary - Cyan-green mint (from rendered web app)
+  primary: '#2EEDB2',
+  primaryForeground: '#000000',
 
   // Text
-  foreground: '#f0f0f0',
-  mutedForeground: '#707070',
-  sidebarForeground: '#707070',
-  cardForeground: '#f0f0f0',
+  foreground: '#FFFFFF',
+  secondary: '#999999',
+  muted: '#888888',
+  placeholder: '#555555',
+  dim: '#404040',
 
   // Borders
-  border: '#1a1a1a',
-  ring: '#00ffcc',
+  border: '#333333',
 
   // Destructive
   destructive: '#ff003c',
@@ -40,37 +30,29 @@ export const Colors = {
   severityCritical: '#ff003c',
   severityHigh: '#ff0080',
   severityMedium: '#ccff00',
-  severityLow: '#00ffcc',
+  severityLow: '#2EEDB2',
   severityInfo: '#555555',
 
   severityCriticalBg: 'rgba(255, 0, 60, 0.10)',
   severityHighBg: 'rgba(255, 0, 128, 0.10)',
   severityMediumBg: 'rgba(204, 255, 0, 0.10)',
-  severityLowBg: 'rgba(0, 255, 204, 0.10)',
+  severityLowBg: 'rgba(46, 237, 178, 0.10)',
   severityInfoBg: 'rgba(85, 85, 85, 0.08)',
 
-  // Score
-  scoreGood: '#00ffcc',
-  scoreWarning: '#ccff00',
-  scoreDanger: '#ff003c',
-
-  // Chart
-  chart1: '#00ffcc',
-  chart2: '#ff0080',
-  chart3: '#8b00ff',
-  chart4: '#ccff00',
-  chart5: '#ff003c',
+  // Accents
+  blue: '#3399ff',
+  orange: '#ff8800',
+  purple: '#aa55ff',
+  pink: '#ff0080',
+  yellow: '#ccff00',
 };
 
-// SHARP - 0px radius everywhere, matching web
-export const Radius = {
-  none: 0,
-};
+export const R = 8; // border radius - matches web's rendered ~8-10px
 
 export function getScoreColor(score: number): string {
-  if (score >= 70) return Colors.scoreGood;
-  if (score >= 40) return Colors.scoreWarning;
-  return Colors.scoreDanger;
+  if (score >= 80) return Colors.primary;
+  if (score >= 50) return Colors.yellow;
+  return Colors.destructive;
 }
 
 export function getScoreGrade(score: number): string {
@@ -88,7 +70,7 @@ export function getSeverityColor(severity: string): string {
     case 'medium': return Colors.severityMedium;
     case 'low': return Colors.severityLow;
     case 'info': return Colors.severityInfo;
-    default: return Colors.mutedForeground;
+    default: return Colors.muted;
   }
 }
 
@@ -108,15 +90,13 @@ export function getStatusColor(status: string): string {
     case 'completed': case 'success': case 'active': case 'resolved': return Colors.primary;
     case 'running': case 'in_progress': case 'pending': return Colors.yellow;
     case 'failed': case 'error': return Colors.destructive;
-    case 'dismissed': return Colors.mutedForeground;
-    default: return Colors.mutedForeground;
+    default: return Colors.muted;
   }
 }
 
 export function formatDate(dateStr: string): string {
-  try {
-    return new Date(dateStr).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-  } catch { return dateStr; }
+  try { return new Date(dateStr).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }); }
+  catch { return dateStr; }
 }
 
 export function formatRelativeTime(dateStr: string): string {
@@ -127,7 +107,6 @@ export function formatRelativeTime(dateStr: string): string {
     if (mins < 60) return `${mins}m ago`;
     const hrs = Math.floor(mins / 60);
     if (hrs < 24) return `${hrs}h ago`;
-    const days = Math.floor(hrs / 24);
-    return `${days}d ago`;
+    return `${Math.floor(hrs / 24)}d ago`;
   } catch { return dateStr; }
 }

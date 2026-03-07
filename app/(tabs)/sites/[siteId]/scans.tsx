@@ -75,7 +75,7 @@ export default function SiteScansScreen() {
         </View>
       ) : scans.length === 0 ? (
         <View style={styles.emptyCard}>
-          <Scan size={32} color={Colors.mutedForeground} />
+          <Scan size={32} color={Colors.muted} />
           <Text style={styles.emptyTitle}>NO SCANS YET</Text>
           <Text style={styles.emptySubtitle}>Initiate your first scan from the site detail page</Text>
         </View>
@@ -165,29 +165,29 @@ const styles = StyleSheet.create({
   title: { fontSize: 28, fontWeight: '900', color: Colors.foreground, letterSpacing: 2, marginBottom: 20 },
 
   scanCard: {
-    backgroundColor: Colors.card, borderRadius: 0, borderWidth: 2,
+    backgroundColor: Colors.background, borderRadius: 0, borderWidth: 2,
     borderColor: Colors.border, padding: 16, marginBottom: 10,
   },
   scanHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 },
   statusBadge: { borderWidth: 2, borderRadius: 4, paddingHorizontal: 8, paddingVertical: 3 },
   statusText: { fontSize: 9, fontWeight: '900', letterSpacing: 0.5 },
-  scanDate: { fontSize: 10, color: Colors.mutedForeground },
+  scanDate: { fontSize: 10, color: Colors.muted },
   scanBody: { gap: 10 },
   scoreSection: { flexDirection: 'row', alignItems: 'baseline', gap: 8 },
   scanScore: { fontSize: 32, fontWeight: '900', fontFamily: mono },
   scoreChange: { fontSize: 14, fontWeight: '800' },
   scanStats: { flexDirection: 'row', gap: 20 },
   scanStatRow: {},
-  scanStatLabel: { fontSize: 9, color: Colors.mutedForeground, fontWeight: '700', letterSpacing: 1 },
+  scanStatLabel: { fontSize: 9, color: Colors.muted, fontWeight: '700', letterSpacing: 1 },
   scanStatValue: { fontSize: 14, color: Colors.foreground, fontWeight: '700', fontFamily: mono, marginTop: 2 },
   sevRow: { flexDirection: 'row', gap: 6, marginTop: 4 },
   sevPill: { borderWidth: 2, borderRadius: 4, paddingHorizontal: 8, paddingVertical: 3 },
   sevPillText: { fontSize: 10, fontWeight: '900', fontFamily: mono },
 
   emptyCard: {
-    backgroundColor: Colors.card, borderRadius: 0, borderWidth: 2,
+    backgroundColor: Colors.background, borderRadius: 0, borderWidth: 2,
     borderColor: Colors.border, padding: 40, alignItems: 'center', marginTop: 20,
   },
   emptyTitle: { fontSize: 14, fontWeight: '900', color: Colors.foreground, marginTop: 12, letterSpacing: 2 },
-  emptySubtitle: { fontSize: 12, color: Colors.mutedForeground, marginTop: 4, textAlign: 'center' },
+  emptySubtitle: { fontSize: 12, color: Colors.muted, marginTop: 4, textAlign: 'center' },
 });
