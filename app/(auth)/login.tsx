@@ -33,10 +33,14 @@ export default function LoginScreen() {
         contentContainerStyle={[styles.scroll, { paddingTop: insets.top + 40, paddingBottom: insets.bottom + 40 }]}
         keyboardShouldPersistTaps="handled"
       >
-        {/* Shield branding (mobile only, matches web lg:hidden block) */}
-        <View style={styles.brandRow}>
-          <Shield size={36} color={Colors.primary} />
-          <Text style={styles.brandText}>Shield Scan</Text>
+        {/* Mint color block header - matches web's left panel */}
+        <View style={styles.mintBlock}>
+          <View style={styles.mintBrandRow}>
+            <Shield size={28} color={Colors.primaryForeground} />
+            <Text style={styles.mintBrandText}>Shield Scan</Text>
+          </View>
+          <Text style={styles.mintTagline}>Protect your{'\n'}websites in{'\n'}real time.</Text>
+          <Text style={styles.mintSub}>Vulnerability scanning that never sleeps.</Text>
         </View>
 
         {/* Header */}
@@ -133,10 +137,16 @@ const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: Colors.background },
   scroll: { flexGrow: 1, justifyContent: 'center', paddingHorizontal: 24, maxWidth: 480, alignSelf: 'center', width: '100%' },
 
-  brandRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 12, marginBottom: 40 },
-  brandText: { fontSize: 24, fontWeight: '900', color: '#ffffff', letterSpacing: 1 },
+  // Mint color block
+  mintBlock: {
+    backgroundColor: Colors.primary, padding: 24, marginBottom: 32, marginHorizontal: -24,
+  },
+  mintBrandRow: { flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 20 },
+  mintBrandText: { fontSize: 20, fontWeight: '900', color: Colors.primaryForeground, letterSpacing: 1 },
+  mintTagline: { fontSize: 32, fontWeight: '900', color: Colors.primaryForeground, lineHeight: 36 },
+  mintSub: { fontSize: 14, color: 'rgba(5,5,5,0.5)', marginTop: 12 },
 
-  header: { marginBottom: 40 },
+  header: { marginBottom: 32 },
   title: { fontSize: 40, fontWeight: '900', color: '#ffffff' },
   subtitle: { fontSize: 16, color: '#606060', marginTop: 8 },
 
