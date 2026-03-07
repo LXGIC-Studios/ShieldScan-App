@@ -177,7 +177,7 @@ const styles = StyleSheet.create({
 
   statsGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 20 },
   statCard: {
-    flex: 1, minWidth: '45%', backgroundColor: Colors.card, borderWidth: 1,
+    flex: 1, minWidth: '45%', backgroundColor: Colors.card, borderWidth: 2,
     borderColor: Colors.border, borderRadius: 0, padding: 16,
   },
   statLabel: { fontSize: 12, color: Colors.mutedForeground, fontWeight: '500', marginBottom: 4 },
@@ -190,13 +190,13 @@ const styles = StyleSheet.create({
 
   severityRow: { flexDirection: 'row', gap: 8 },
   severityChip: {
-    flex: 1, borderWidth: 1, borderRadius: 0, padding: 12, alignItems: 'center',
+    flex: 1, borderWidth: 2, borderRadius: 0, padding: 12, alignItems: 'center',
   },
   severityCount: { fontSize: 20, fontWeight: '900' },
   severityLabel: { fontSize: 10, fontWeight: '600', marginTop: 2, textTransform: 'uppercase' },
 
   ctaCard: {
-    backgroundColor: Colors.card, borderWidth: 1, borderColor: Colors.border, borderRadius: 0,
+    backgroundColor: Colors.card, borderWidth: 2, borderColor: Colors.border, borderRadius: 0,
     padding: 20, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 24,
   },
   ctaTitle: { fontSize: 16, fontWeight: '700', color: Colors.primary },
@@ -204,14 +204,14 @@ const styles = StyleSheet.create({
   ctaArrow: { color: Colors.primary, fontSize: 16 },
 
   emptyCard: {
-    backgroundColor: Colors.card, borderWidth: 1, borderColor: Colors.border,
+    backgroundColor: Colors.card, borderWidth: 2, borderColor: Colors.border,
     borderRadius: 0, padding: 32, alignItems: 'center',
   },
   emptyTitle: { fontSize: 15, fontWeight: '700', color: Colors.foreground, marginBottom: 4 },
   emptySubtitle: { fontSize: 13, color: Colors.mutedForeground, textAlign: 'center' },
 
   siteRow: {
-    backgroundColor: Colors.card, borderWidth: 1, borderColor: Colors.border,
+    backgroundColor: Colors.card, borderWidth: 2, borderColor: Colors.border,
     borderRadius: 0, padding: 14, flexDirection: 'row', alignItems: 'center',
     gap: 12, marginBottom: 6,
   },
@@ -223,13 +223,13 @@ const styles = StyleSheet.create({
   siteName: { fontSize: 14, fontWeight: '600', color: Colors.foreground },
   siteUrl: { fontSize: 12, color: Colors.mutedForeground, marginTop: 2 },
   alertCount: {
-    backgroundColor: Colors.severityCriticalBg, borderWidth: 1,
+    backgroundColor: Colors.severityCriticalBg, borderWidth: 2,
     borderColor: 'rgba(255,0,60,0.2)', paddingHorizontal: 8, paddingVertical: 4,
   },
   alertCountText: { color: Colors.destructive, fontSize: 12, fontWeight: '700' },
 
   alertRow: {
-    backgroundColor: Colors.card, borderWidth: 1, borderColor: Colors.border,
+    backgroundColor: Colors.card, borderWidth: 2, borderColor: Colors.border,
     borderRadius: 0, padding: 14, flexDirection: 'row', alignItems: 'center',
     gap: 12, marginBottom: 6,
   },

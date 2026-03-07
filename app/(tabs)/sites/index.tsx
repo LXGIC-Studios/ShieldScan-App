@@ -293,7 +293,7 @@ const styles = StyleSheet.create({
   lastScan: { fontSize: 10, color: Colors.mutedForeground, marginTop: 3 },
   siteCardBottom: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 12 },
   scanBtn: {
-    backgroundColor: `${Colors.primary}15`, borderWidth: 1,
+    backgroundColor: `${Colors.primary}15`, borderWidth: 2,
     borderColor: `${Colors.primary}40`, borderRadius: 6,
     paddingHorizontal: 14, paddingVertical: 7,
   },
@@ -326,7 +326,7 @@ const styles = StyleSheet.create({
   // Pagination
   pagination: { flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: 16, marginTop: 16 },
   pageBtn: {
-    borderWidth: 1, borderColor: Colors.primary, borderRadius: 6,
+    borderWidth: 2, borderColor: Colors.primary, borderRadius: 6,
     paddingHorizontal: 14, paddingVertical: 8,
   },
   pageBtnDisabled: { opacity: 0.3 },

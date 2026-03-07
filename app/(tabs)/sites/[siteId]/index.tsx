@@ -326,7 +326,7 @@ const styles = StyleSheet.create({
   tab: {
     flexDirection: 'row', alignItems: 'center', gap: 6,
     paddingHorizontal: 14, paddingVertical: 10, marginRight: 6,
-    borderWidth: 1, borderColor: Colors.border, borderRadius: 0,
+    borderWidth: 2, borderColor: Colors.border, borderRadius: 0,
     backgroundColor: Colors.card,
   },
   tabActive: { borderColor: Colors.primary, backgroundColor: `${Colors.primary}10` },

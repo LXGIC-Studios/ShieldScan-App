@@ -107,7 +107,7 @@ const styles = StyleSheet.create({
     borderRadius: 0, padding: 28, maxWidth: 500, alignSelf: 'center', width: '100%',
   },
   errorBox: {
-    backgroundColor: `${Colors.destructive}10`, borderWidth: 1, borderColor: `${Colors.destructive}40`,
+    backgroundColor: `${Colors.destructive}10`, borderWidth: 2, borderColor: `${Colors.destructive}40`,
     borderRadius: 0, padding: 12, marginBottom: 16,
   },
   errorText: { fontSize: 12, color: Colors.destructive, textAlign: 'center', fontWeight: '700' },

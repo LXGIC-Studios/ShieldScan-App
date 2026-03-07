@@ -189,7 +189,7 @@ const styles = StyleSheet.create({
   techTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   techName: { fontSize: 14, fontWeight: '700', color: Colors.foreground },
   outdatedBadge: {
-    backgroundColor: `${Colors.yellow}15`, borderWidth: 1,
+    backgroundColor: `${Colors.yellow}15`, borderWidth: 2,
     borderColor: `${Colors.yellow}40`, borderRadius: 4,
     paddingHorizontal: 6, paddingVertical: 2,
   },

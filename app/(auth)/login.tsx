@@ -5,6 +5,7 @@ import {
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Shield, Eye, EyeOff } from 'lucide-react-native';
 import { Colors } from '../../constants/theme';
 import { useAuth } from '../../lib/auth';
 
@@ -19,38 +20,38 @@ export default function LoginScreen() {
   const [loading, setLoading] = useState(false);
 
   async function handleLogin() {
-    if (!email || !password) {
-      setError('Please fill in all fields');
-      return;
-    }
+    if (!email || !password) { setError('Please fill in all fields'); return; }
     setError('');
     setLoading(true);
     const { error: err } = await signIn(email, password);
-    if (err) { setError(err); setLoading(false); }
-    else { router.replace('/(tabs)'); }
+    if (err) { setError(err); setLoading(false); } else { router.replace('/(tabs)'); }
   }
 
   return (
     <KeyboardAvoidingView style={styles.container} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
       <ScrollView
-        contentContainerStyle={[styles.scroll, { paddingTop: insets.top + 60, paddingBottom: insets.bottom + 40 }]}
+        contentContainerStyle={[styles.scroll, { paddingTop: insets.top + 40, paddingBottom: insets.bottom + 40 }]}
         keyboardShouldPersistTaps="handled"
       >
-        {/* Header - matches web: "Welcome back" + "Sign in to your account" */}
+        {/* Shield branding (mobile only, matches web lg:hidden block) */}
+        <View style={styles.brandRow}>
+          <Shield size={36} color={Colors.primary} />
+          <Text style={styles.brandText}>Shield Scan</Text>
+        </View>
+
+        {/* Header */}
         <View style={styles.header}>
           <Text style={styles.title}>Welcome back</Text>
           <Text style={styles.subtitle}>Sign in to your account</Text>
         </View>
 
-        {/* OAuth buttons */}
-        <View style={styles.oauthRow}>
-          <TouchableOpacity style={styles.oauthButton} activeOpacity={0.7}>
-            <Text style={styles.oauthText}>Continue with Google</Text>
-          </TouchableOpacity>
-          <TouchableOpacity style={styles.oauthButton} activeOpacity={0.7}>
-            <Text style={styles.oauthText}>Continue with GitHub</Text>
-          </TouchableOpacity>
-        </View>
+        {/* OAuth - border-2, bg-[#0a0a0a], font-bold */}
+        <TouchableOpacity style={styles.oauthBtn} activeOpacity={0.7}>
+          <Text style={styles.oauthText}>Continue with Google</Text>
+        </TouchableOpacity>
+        <TouchableOpacity style={styles.oauthBtn} activeOpacity={0.7}>
+          <Text style={styles.oauthText}>Continue with GitHub</Text>
+        </TouchableOpacity>
 
         {/* Divider */}
         <View style={styles.divider}>
@@ -67,14 +68,14 @@ export default function LoginScreen() {
         ) : null}
 
         {/* Email */}
-        <View style={styles.inputGroup}>
+        <View style={styles.field}>
           <Text style={styles.label}>Email</Text>
           <TextInput
             style={styles.input}
             value={email}
             onChangeText={setEmail}
-            placeholder="you@company.com"
-            placeholderTextColor={Colors.mutedForeground}
+            placeholder="you@example.com"
+            placeholderTextColor="#303030"
             keyboardType="email-address"
             autoCapitalize="none"
             autoCorrect={false}
@@ -82,26 +83,31 @@ export default function LoginScreen() {
         </View>
 
         {/* Password */}
-        <View style={styles.inputGroup}>
+        <View style={styles.field}>
           <View style={styles.labelRow}>
             <Text style={styles.label}>Password</Text>
-            <TouchableOpacity onPress={() => setShowPassword(!showPassword)}>
-              <Text style={styles.toggleText}>{showPassword ? 'Hide' : 'Show'}</Text>
+            <TouchableOpacity onPress={() => {}}>
+              <Text style={styles.forgotText}>Forgot?</Text>
             </TouchableOpacity>
           </View>
-          <TextInput
-            style={styles.input}
-            value={password}
-            onChangeText={setPassword}
-            placeholder="Enter your password"
-            placeholderTextColor={Colors.mutedForeground}
-            secureTextEntry={!showPassword}
-          />
+          <View style={styles.passwordWrap}>
+            <TextInput
+              style={[styles.input, { paddingRight: 48 }]}
+              value={password}
+              onChangeText={setPassword}
+              placeholder="Enter your password"
+              placeholderTextColor="#303030"
+              secureTextEntry={!showPassword}
+            />
+            <TouchableOpacity style={styles.eyeBtn} onPress={() => setShowPassword(!showPassword)}>
+              {showPassword ? <EyeOff size={18} color="#404040" /> : <Eye size={18} color="#404040" />}
+            </TouchableOpacity>
+          </View>
         </View>
 
-        {/* Sign In Button - acid mint */}
+        {/* Sign In - bold mint */}
         <TouchableOpacity
-          style={[styles.signInButton, loading && { opacity: 0.5 }]}
+          style={[styles.signInBtn, loading && { opacity: 0.4 }]}
           onPress={handleLogin}
           disabled={loading}
           activeOpacity={0.8}
@@ -113,13 +119,11 @@ export default function LoginScreen() {
           )}
         </TouchableOpacity>
 
-        {/* Sign up link */}
-        <View style={styles.signUpRow}>
-          <Text style={styles.signUpLabel}>Don't have an account?</Text>
-          <TouchableOpacity onPress={() => router.push('/(auth)/signup')}>
-            <Text style={styles.signUpLink}> Create one</Text>
-          </TouchableOpacity>
-        </View>
+        {/* Sign up */}
+        <Text style={styles.bottomText}>
+          Don't have an account?{' '}
+          <Text style={styles.bottomLink} onPress={() => router.push('/(auth)/signup')}>Sign up</Text>
+        </Text>
       </ScrollView>
     </KeyboardAvoidingView>
   );
@@ -127,45 +131,53 @@ export default function LoginScreen() {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: Colors.background },
-  scroll: { flexGrow: 1, justifyContent: 'center', paddingHorizontal: 24, maxWidth: 440, alignSelf: 'center', width: '100%' },
+  scroll: { flexGrow: 1, justifyContent: 'center', paddingHorizontal: 24, maxWidth: 480, alignSelf: 'center', width: '100%' },
+
+  brandRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 12, marginBottom: 40 },
+  brandText: { fontSize: 24, fontWeight: '900', color: '#ffffff', letterSpacing: 1 },
+
   header: { marginBottom: 40 },
-  title: { fontSize: 36, fontWeight: '900', color: '#ffffff', letterSpacing: -0.5 },
+  title: { fontSize: 40, fontWeight: '900', color: '#ffffff' },
   subtitle: { fontSize: 16, color: '#606060', marginTop: 8 },
 
-  oauthRow: { gap: 12, marginBottom: 24 },
-  oauthButton: {
-    backgroundColor: Colors.card, borderWidth: 1, borderColor: Colors.border,
-    borderRadius: 0, paddingVertical: 14, alignItems: 'center',
+  // OAuth - border-2, bg-card, bold text
+  oauthBtn: {
+    backgroundColor: Colors.card, borderWidth: 2, borderColor: Colors.border,
+    paddingVertical: 16, alignItems: 'center', justifyContent: 'center',
+    flexDirection: 'row', gap: 12, marginBottom: 12,
   },
-  oauthText: { color: Colors.foreground, fontSize: 14, fontWeight: '500' },
+  oauthText: { color: '#a0a0a0', fontSize: 14, fontWeight: '700' },
 
-  divider: { flexDirection: 'row', alignItems: 'center', marginBottom: 24 },
+  divider: { flexDirection: 'row', alignItems: 'center', marginVertical: 32 },
   dividerLine: { flex: 1, height: 1, backgroundColor: Colors.border },
-  dividerText: { color: '#404040', fontSize: 12, fontWeight: '600', marginHorizontal: 16, letterSpacing: 1 },
+  dividerText: { color: '#404040', fontSize: 11, fontWeight: '700', marginHorizontal: 16, letterSpacing: 3, textTransform: 'uppercase' },
 
   errorBox: {
-    backgroundColor: 'rgba(255, 0, 60, 0.08)', borderWidth: 1,
-    borderColor: 'rgba(255, 0, 60, 0.2)', borderRadius: 0, padding: 12, marginBottom: 16,
+    backgroundColor: 'rgba(255,0,60,0.08)', borderWidth: 2,
+    borderColor: 'rgba(255,0,60,0.2)', padding: 14, marginBottom: 20,
   },
-  errorText: { color: Colors.destructive, fontSize: 14, textAlign: 'center' },
+  errorText: { color: Colors.destructive, fontSize: 13, fontWeight: '600' },
 
-  inputGroup: { marginBottom: 20 },
+  field: { marginBottom: 24 },
   labelRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 },
-  label: { fontSize: 14, fontWeight: '500', color: Colors.foreground, marginBottom: 8 },
-  toggleText: { fontSize: 13, color: Colors.primary },
+  label: { fontSize: 14, fontWeight: '500', color: '#808080', marginBottom: 8 },
+  forgotText: { fontSize: 12, color: '#606060' },
+
+  // Inputs - border-2, bg-card, py-4
   input: {
-    backgroundColor: Colors.background, borderWidth: 1, borderColor: Colors.border,
-    borderRadius: 0, color: Colors.foreground, fontSize: 15,
-    paddingHorizontal: 14, paddingVertical: 12, minHeight: 48,
+    backgroundColor: Colors.card, borderWidth: 2, borderColor: Colors.border,
+    color: '#ffffff', fontSize: 14, paddingHorizontal: 16, paddingVertical: 16,
   },
+  passwordWrap: { position: 'relative' },
+  eyeBtn: { position: 'absolute', right: 14, top: 0, bottom: 0, justifyContent: 'center' },
 
-  signInButton: {
-    backgroundColor: Colors.primary, borderRadius: 0,
-    paddingVertical: 14, alignItems: 'center', marginTop: 4,
+  // Sign in button - bg-mint, font-black
+  signInBtn: {
+    backgroundColor: Colors.primary, paddingVertical: 16,
+    alignItems: 'center', marginTop: 8,
   },
-  signInText: { color: Colors.primaryForeground, fontSize: 15, fontWeight: '700' },
+  signInText: { color: Colors.primaryForeground, fontSize: 14, fontWeight: '900' },
 
-  signUpRow: { flexDirection: 'row', justifyContent: 'center', marginTop: 24 },
-  signUpLabel: { color: '#606060', fontSize: 14 },
-  signUpLink: { color: Colors.primary, fontSize: 14, fontWeight: '600' },
+  bottomText: { color: '#606060', fontSize: 14, textAlign: 'center', marginTop: 40 },
+  bottomLink: { color: '#ffffff', fontWeight: '600' },
 });
