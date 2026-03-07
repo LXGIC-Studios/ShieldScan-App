@@ -1,21 +1,15 @@
 import { Tabs } from 'expo-router';
 import { View, Text, StyleSheet } from 'react-native';
+import {
+  LayoutDashboard,
+  Globe,
+  Bell,
+  FileText,
+  Settings,
+} from 'lucide-react-native';
 import { Colors } from '../../constants/theme';
 
-function TabIcon({ name, focused, color }: { name: string; focused: boolean; color: string }) {
-  const icons: Record<string, string> = {
-    dashboard: '📊',
-    sites: '🌐',
-    alerts: '🔔',
-    settings: '⚙️',
-  };
-
-  return (
-    <View style={styles.tabIcon}>
-      <Text style={{ fontSize: 22 }}>{icons[name] || '•'}</Text>
-    </View>
-  );
-}
+const ICON_SIZE = 22;
 
 export default function TabsLayout() {
   return (
@@ -30,12 +24,14 @@ export default function TabsLayout() {
           paddingTop: 8,
           paddingBottom: 28,
         },
-        tabBarActiveTintColor: Colors.primary,
+        tabBarActiveTintColor: Colors.electricBlue,
         tabBarInactiveTintColor: Colors.textDisabled,
         tabBarLabelStyle: {
-          fontSize: 11,
-          fontWeight: '600',
+          fontSize: 10,
+          fontWeight: '700',
           marginTop: 4,
+          letterSpacing: 0.5,
+          textTransform: 'uppercase',
         },
       }}
     >
@@ -43,37 +39,47 @@ export default function TabsLayout() {
         name="index"
         options={{
           title: 'Dashboard',
-          tabBarIcon: ({ focused, color }) => <TabIcon name="dashboard" focused={focused} color={color} />,
+          tabBarIcon: ({ color }) => (
+            <LayoutDashboard size={ICON_SIZE} color={color} />
+          ),
         }}
       />
       <Tabs.Screen
         name="sites"
         options={{
           title: 'Sites',
-          tabBarIcon: ({ focused, color }) => <TabIcon name="sites" focused={focused} color={color} />,
+          tabBarIcon: ({ color }) => (
+            <Globe size={ICON_SIZE} color={color} />
+          ),
         }}
       />
       <Tabs.Screen
         name="alerts"
         options={{
           title: 'Alerts',
-          tabBarIcon: ({ focused, color }) => <TabIcon name="alerts" focused={focused} color={color} />,
+          tabBarIcon: ({ color }) => (
+            <Bell size={ICON_SIZE} color={color} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="reports"
+        options={{
+          title: 'Reports',
+          tabBarIcon: ({ color }) => (
+            <FileText size={ICON_SIZE} color={color} />
+          ),
         }}
       />
       <Tabs.Screen
         name="settings"
         options={{
           title: 'Settings',
-          tabBarIcon: ({ focused, color }) => <TabIcon name="settings" focused={focused} color={color} />,
+          tabBarIcon: ({ color }) => (
+            <Settings size={ICON_SIZE} color={color} />
+          ),
         }}
       />
     </Tabs>
   );
 }
-
-const styles = StyleSheet.create({
-  tabIcon: {
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});

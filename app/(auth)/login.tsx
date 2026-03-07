@@ -1,17 +1,11 @@
 import React, { useState } from 'react';
 import {
-  View,
-  Text,
-  TextInput,
-  StyleSheet,
-  KeyboardAvoidingView,
-  Platform,
-  ScrollView,
-  TouchableOpacity,
-  ActivityIndicator,
+  View, Text, TextInput, StyleSheet, KeyboardAvoidingView,
+  Platform, ScrollView, TouchableOpacity, ActivityIndicator,
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Shield, Lock, Mail } from 'lucide-react-native';
 import { Colors } from '../../constants/theme';
 import { useAuth } from '../../lib/auth';
 
@@ -25,27 +19,16 @@ export default function LoginScreen() {
   const [loading, setLoading] = useState(false);
 
   async function handleLogin() {
-    if (!email || !password) {
-      setError('Please fill in all fields');
-      return;
-    }
+    if (!email || !password) { setError('All fields required'); return; }
     setError('');
     setLoading(true);
-
     const { error: err } = await signIn(email, password);
-    if (err) {
-      setError(err);
-      setLoading(false);
-    } else {
-      router.replace('/(tabs)');
-    }
+    if (err) { setError(err); setLoading(false); }
+    else { router.replace('/(tabs)'); }
   }
 
   return (
-    <KeyboardAvoidingView
-      style={styles.container}
-      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-    >
+    <KeyboardAvoidingView style={styles.container} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
       <ScrollView
         contentContainerStyle={[styles.scroll, { paddingTop: insets.top + 60, paddingBottom: insets.bottom + 40 }]}
         keyboardShouldPersistTaps="handled"
@@ -53,59 +36,66 @@ export default function LoginScreen() {
         {/* Logo */}
         <View style={styles.logoContainer}>
           <View style={styles.shieldIcon}>
-            <Text style={styles.shieldText}>🛡️</Text>
+            <Shield size={40} color={Colors.electricBlue} />
           </View>
           <Text style={styles.logo}>SHIELD SCAN</Text>
-          <Text style={styles.subtitle}>Cybersecurity Monitoring</Text>
+          <Text style={styles.subtitle}>CYBERSECURITY MONITORING</Text>
+          <View style={styles.scanline} />
         </View>
 
         {/* Card */}
         <View style={styles.card}>
-          <Text style={styles.cardTitle}>Welcome Back</Text>
-          <Text style={styles.cardSubtitle}>Sign in to your account</Text>
+          <Text style={styles.cardTitle}>ACCESS TERMINAL</Text>
+          <Text style={styles.cardSubtitle}>Authenticate to continue</Text>
 
           {error ? (
             <View style={styles.errorBox}>
-              <Text style={styles.errorText}>{error}</Text>
+              <Text style={styles.errorText}>▲ {error}</Text>
             </View>
           ) : null}
 
           <View style={styles.inputGroup}>
             <Text style={styles.label}>EMAIL</Text>
-            <TextInput
-              style={styles.input}
-              value={email}
-              onChangeText={setEmail}
-              placeholder="you@company.com"
-              placeholderTextColor={Colors.textDisabled}
-              keyboardType="email-address"
-              autoCapitalize="none"
-              autoCorrect={false}
-            />
+            <View style={styles.inputWrap}>
+              <Mail size={16} color={Colors.textMuted} />
+              <TextInput
+                style={styles.input}
+                value={email}
+                onChangeText={setEmail}
+                placeholder="you@company.com"
+                placeholderTextColor={Colors.textDisabled}
+                keyboardType="email-address"
+                autoCapitalize="none"
+                autoCorrect={false}
+              />
+            </View>
           </View>
 
           <View style={styles.inputGroup}>
             <Text style={styles.label}>PASSWORD</Text>
-            <TextInput
-              style={styles.input}
-              value={password}
-              onChangeText={setPassword}
-              placeholder="Enter your password"
-              placeholderTextColor={Colors.textDisabled}
-              secureTextEntry
-            />
+            <View style={styles.inputWrap}>
+              <Lock size={16} color={Colors.textMuted} />
+              <TextInput
+                style={styles.input}
+                value={password}
+                onChangeText={setPassword}
+                placeholder="Enter password"
+                placeholderTextColor={Colors.textDisabled}
+                secureTextEntry
+              />
+            </View>
           </View>
 
           <TouchableOpacity
-            style={[styles.signInButton, loading && styles.signInButtonDisabled]}
+            style={[styles.signInButton, loading && { opacity: 0.5 }]}
             onPress={handleLogin}
             disabled={loading}
-            activeOpacity={0.8}
+            activeOpacity={0.7}
           >
             {loading ? (
-              <ActivityIndicator color="#fff" />
+              <ActivityIndicator color="#000" />
             ) : (
-              <Text style={styles.signInButtonText}>Sign In</Text>
+              <Text style={styles.signInButtonText}>► AUTHENTICATE</Text>
             )}
           </TouchableOpacity>
 
@@ -115,166 +105,73 @@ export default function LoginScreen() {
             <View style={styles.dividerLine} />
           </View>
 
-          <TouchableOpacity
-            style={styles.signUpButton}
-            onPress={() => router.push('/(auth)/signup')}
-            activeOpacity={0.8}
-          >
-            <Text style={styles.signUpButtonText}>Create Account</Text>
+          <TouchableOpacity style={styles.signUpButton} onPress={() => router.push('/(auth)/signup')} activeOpacity={0.7}>
+            <Text style={styles.signUpButtonText}>CREATE ACCOUNT</Text>
           </TouchableOpacity>
         </View>
 
-        <Text style={styles.footer}>by LXGIC Studios</Text>
+        <Text style={styles.footer}>LXGIC STUDIOS</Text>
       </ScrollView>
     </KeyboardAvoidingView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: Colors.backgroundDark,
-  },
-  scroll: {
-    flexGrow: 1,
-    justifyContent: 'center',
-    paddingHorizontal: 24,
-  },
-  logoContainer: {
-    alignItems: 'center',
-    marginBottom: 40,
-  },
+  container: { flex: 1, backgroundColor: Colors.backgroundDark },
+  scroll: { flexGrow: 1, justifyContent: 'center', paddingHorizontal: 24 },
+  logoContainer: { alignItems: 'center', marginBottom: 40 },
   shieldIcon: {
-    width: 80,
-    height: 80,
-    borderRadius: 20,
-    backgroundColor: `${Colors.primary}15`,
-    borderWidth: 2,
-    borderColor: `${Colors.primary}30`,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: 16,
-  },
-  shieldText: {
-    fontSize: 40,
+    width: 80, height: 80, borderRadius: 20,
+    backgroundColor: `${Colors.electricBlue}10`, borderWidth: 2,
+    borderColor: `${Colors.electricBlue}30`, alignItems: 'center',
+    justifyContent: 'center', marginBottom: 16,
+    shadowColor: Colors.electricBlue, shadowOpacity: 0.4, shadowRadius: 16,
+    shadowOffset: { width: 0, height: 0 },
   },
   logo: {
-    fontSize: 28,
-    fontWeight: '700',
-    color: Colors.textPrimary,
-    letterSpacing: 2,
+    fontSize: 28, fontWeight: '900', color: Colors.textPrimary, letterSpacing: 4,
+    textShadowColor: `${Colors.electricBlue}60`, textShadowRadius: 12,
   },
-  subtitle: {
-    fontSize: 14,
-    color: Colors.textMuted,
-    marginTop: 4,
-    letterSpacing: 1,
+  subtitle: { fontSize: 10, color: Colors.textMuted, marginTop: 4, letterSpacing: 3, fontWeight: '700' },
+  scanline: {
+    width: 120, height: 2, backgroundColor: Colors.electricBlue,
+    marginTop: 12, opacity: 0.4, borderRadius: 1,
   },
   card: {
-    backgroundColor: Colors.backgroundCard,
-    borderWidth: 1,
-    borderColor: Colors.border,
-    borderRadius: 16,
-    padding: 28,
-    maxWidth: 500,
-    alignSelf: 'center',
-    width: '100%',
+    backgroundColor: Colors.backgroundCard, borderWidth: 2,
+    borderColor: Colors.border, borderRadius: 16, padding: 28,
+    maxWidth: 500, alignSelf: 'center', width: '100%',
   },
-  cardTitle: {
-    fontSize: 22,
-    fontWeight: '700',
-    color: Colors.textPrimary,
-    textAlign: 'center',
-    marginBottom: 4,
-  },
-  cardSubtitle: {
-    fontSize: 15,
-    color: Colors.textMuted,
-    textAlign: 'center',
-    marginBottom: 24,
-  },
+  cardTitle: { fontSize: 18, fontWeight: '900', color: Colors.textPrimary, textAlign: 'center', letterSpacing: 2 },
+  cardSubtitle: { fontSize: 12, color: Colors.textMuted, textAlign: 'center', marginBottom: 24 },
   errorBox: {
-    backgroundColor: `${Colors.danger}15`,
-    borderWidth: 1,
-    borderColor: `${Colors.danger}40`,
-    borderRadius: 8,
-    padding: 12,
-    marginBottom: 16,
+    backgroundColor: `${Colors.danger}10`, borderWidth: 1,
+    borderColor: `${Colors.danger}40`, borderRadius: 8, padding: 12, marginBottom: 16,
   },
-  errorText: {
-    fontSize: 14,
-    color: Colors.danger,
-    textAlign: 'center',
-  },
-  inputGroup: {
-    marginBottom: 16,
-  },
-  label: {
-    fontSize: 12,
-    fontWeight: '600',
-    color: Colors.textMuted,
-    marginBottom: 6,
-    letterSpacing: 1,
+  errorText: { fontSize: 12, color: Colors.danger, textAlign: 'center', fontWeight: '700' },
+  inputGroup: { marginBottom: 16 },
+  label: { fontSize: 10, fontWeight: '800', color: Colors.textMuted, marginBottom: 6, letterSpacing: 2 },
+  inputWrap: {
+    flexDirection: 'row', alignItems: 'center', gap: 10,
+    backgroundColor: Colors.backgroundInput, borderWidth: 2,
+    borderColor: Colors.border, borderRadius: 10, paddingHorizontal: 14,
   },
   input: {
-    backgroundColor: Colors.backgroundInput,
-    borderWidth: 1,
-    borderColor: Colors.border,
-    borderRadius: 10,
-    color: Colors.textPrimary,
-    fontSize: 16,
-    paddingHorizontal: 16,
-    paddingVertical: 14,
-    minHeight: 50,
+    flex: 1, color: Colors.textPrimary, fontSize: 15, paddingVertical: 14,
+    fontFamily: Platform.OS === 'ios' ? 'Menlo' : 'monospace',
   },
   signInButton: {
-    backgroundColor: Colors.primary,
-    borderRadius: 10,
-    paddingVertical: 16,
-    alignItems: 'center',
-    marginTop: 8,
+    backgroundColor: Colors.acidGreen, borderRadius: 10,
+    paddingVertical: 16, alignItems: 'center', marginTop: 8,
   },
-  signInButtonDisabled: {
-    opacity: 0.6,
-  },
-  signInButtonText: {
-    color: '#fff',
-    fontSize: 16,
-    fontWeight: '700',
-  },
-  divider: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginVertical: 20,
-  },
-  dividerLine: {
-    flex: 1,
-    height: 1,
-    backgroundColor: Colors.border,
-  },
-  dividerText: {
-    fontSize: 12,
-    color: Colors.textDisabled,
-    marginHorizontal: 16,
-    fontWeight: '600',
-  },
+  signInButtonText: { color: '#000', fontSize: 14, fontWeight: '900', letterSpacing: 2 },
+  divider: { flexDirection: 'row', alignItems: 'center', marginVertical: 20 },
+  dividerLine: { flex: 1, height: 1, backgroundColor: Colors.border },
+  dividerText: { fontSize: 10, color: Colors.textDisabled, marginHorizontal: 16, fontWeight: '800', letterSpacing: 2 },
   signUpButton: {
-    borderWidth: 1,
-    borderColor: Colors.borderLight,
-    borderRadius: 10,
-    paddingVertical: 14,
-    alignItems: 'center',
+    borderWidth: 2, borderColor: Colors.borderLight, borderRadius: 10,
+    paddingVertical: 14, alignItems: 'center',
   },
-  signUpButtonText: {
-    color: Colors.textSecondary,
-    fontSize: 16,
-    fontWeight: '600',
-  },
-  footer: {
-    fontSize: 12,
-    color: Colors.textDisabled,
-    textAlign: 'center',
-    marginTop: 24,
-    letterSpacing: 1,
-  },
+  signUpButtonText: { color: Colors.textSecondary, fontSize: 13, fontWeight: '800', letterSpacing: 2 },
+  footer: { fontSize: 10, color: Colors.textDisabled, textAlign: 'center', marginTop: 24, letterSpacing: 3, fontWeight: '700' },
 });
