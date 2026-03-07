@@ -4,24 +4,24 @@
 
 export const Colors = {
   // Backgrounds
-  background: '#000000',
-  card: '#000000',
-  input: '#000000',
-  elevated: '#0a0a0a',
+  background: '#0A0A0A',
+  card: '#0A0A0A',
+  input: '#0A0A0A',
+  elevated: '#111111',
 
-  // Primary - Cyan-green mint (from rendered web app)
-  primary: '#2EEDB2',
-  primaryForeground: '#000000',
+  // Primary - Mint green (from production site)
+  primary: '#00F0A0',
+  primaryForeground: '#0A0A0A',
 
   // Text
   foreground: '#FFFFFF',
-  secondary: '#999999',
-  muted: '#888888',
+  secondary: '#888888',
+  muted: '#666666',
   placeholder: '#555555',
   dim: '#404040',
 
   // Borders
-  border: '#333333',
+  border: '#2A2A2A',
 
   // Destructive
   destructive: '#ff003c',
@@ -47,7 +47,7 @@ export const Colors = {
   yellow: '#ccff00',
 };
 
-export const R = 8; // border radius - matches web's rendered ~8-10px
+export const R = 10; // border radius - matches production site ~10px
 
 export function getScoreColor(score: number): string {
   if (score >= 80) return Colors.primary;

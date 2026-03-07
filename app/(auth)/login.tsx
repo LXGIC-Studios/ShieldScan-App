@@ -130,7 +130,7 @@ const s = StyleSheet.create({
   subheading: { fontSize: 15, color: Colors.secondary, marginTop: 6 },
 
   oauthBtn: {
-    borderWidth: 1, borderColor: Colors.border, borderRadius: R,
+    borderWidth: 1, borderColor: Colors.border, borderRadius: 10,
     height: 52, alignItems: 'center', justifyContent: 'center',
   },
   oauthText: { color: Colors.foreground, fontSize: 15 },
@@ -141,7 +141,7 @@ const s = StyleSheet.create({
 
   errorBox: {
     backgroundColor: 'rgba(255,0,60,0.08)', borderWidth: 1,
-    borderColor: 'rgba(255,0,60,0.2)', borderRadius: R, padding: 12, marginBottom: 16,
+    borderColor: 'rgba(255,0,60,0.2)', borderRadius: 10, padding: 12, marginBottom: 16,
   },
   errorText: { color: Colors.destructive, fontSize: 14, textAlign: 'center' },
 
@@ -150,7 +150,7 @@ const s = StyleSheet.create({
   forgot: { fontSize: 14, color: Colors.secondary },
 
   input: {
-    borderWidth: 1, borderColor: Colors.border, borderRadius: R,
+    borderWidth: 1, borderColor: Colors.border, borderRadius: 10,
     color: Colors.foreground, fontSize: 15, paddingHorizontal: 16,
     height: 52, backgroundColor: Colors.background, marginBottom: 0,
   },
@@ -158,7 +158,7 @@ const s = StyleSheet.create({
   eyeBtn: { position: 'absolute', right: 14, top: 0, bottom: 0, justifyContent: 'center' },
 
   primaryBtn: {
-    backgroundColor: Colors.primary, borderRadius: R, height: 52,
+    backgroundColor: Colors.primary, borderRadius: 10, height: 52,
     alignItems: 'center', justifyContent: 'center', marginTop: 32,
   },
   primaryBtnText: { color: Colors.primaryForeground, fontSize: 16, fontWeight: '600' },
