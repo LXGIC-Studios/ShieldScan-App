@@ -169,7 +169,7 @@ const styles = StyleSheet.create({
     borderColor: Colors.border, padding: 16, marginBottom: 10,
   },
   scanHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 },
-  statusBadge: { borderWidth: 2, borderRadius: 4, paddingHorizontal: 8, paddingVertical: 3 },
+  statusBadge: { borderWidth: 2, borderRadius: 0, paddingHorizontal: 8, paddingVertical: 3 },
   statusText: { fontSize: 9, fontWeight: '900', letterSpacing: 0.5 },
   scanDate: { fontSize: 10, color: Colors.muted },
   scanBody: { gap: 10 },
@@ -181,7 +181,7 @@ const styles = StyleSheet.create({
   scanStatLabel: { fontSize: 9, color: Colors.muted, fontWeight: '700', letterSpacing: 1 },
   scanStatValue: { fontSize: 14, color: Colors.foreground, fontWeight: '700', fontFamily: mono, marginTop: 2 },
   sevRow: { flexDirection: 'row', gap: 6, marginTop: 4 },
-  sevPill: { borderWidth: 2, borderRadius: 4, paddingHorizontal: 8, paddingVertical: 3 },
+  sevPill: { borderWidth: 2, borderRadius: 0, paddingHorizontal: 8, paddingVertical: 3 },
   sevPillText: { fontSize: 10, fontWeight: '900', fontFamily: mono },
 
   emptyCard: {

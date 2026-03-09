@@ -39,14 +39,19 @@ export default function SiteDetailScreen() {
         getScanHistory(siteId, { limit: 10 }),
         getSiteAlerts(siteId, { limit: 10, sort: '-created_at' }),
       ]);
-      if (siteRes.status === 'fulfilled') setSite(siteRes.value.data?.data || siteRes.value.data);
+      if (siteRes.status === 'fulfilled') {
+        const siteData = siteRes.value.data?.data || siteRes.value.data;
+        setSite(siteData);
+      }
       if (scansRes.status === 'fulfilled') {
         const d = scansRes.value.data;
-        setScans(d?.data || d?.scans || d || []);
+        const scansList = d?.data || d?.scans || d || [];
+        setScans(Array.isArray(scansList) ? scansList : []);
       }
       if (alertsRes.status === 'fulfilled') {
         const d = alertsRes.value.data;
-        setAlerts(d?.data || d?.alerts || d || []);
+        const alertsList = d?.data || d?.alerts || d || [];
+        setAlerts(Array.isArray(alertsList) ? alertsList : []);
       }
     } catch {
       setError(true);
@@ -311,7 +316,7 @@ const styles = StyleSheet.create({
   siteUrl: { fontSize: 12, color: Colors.muted, fontFamily: mono },
   verifiedBadge: {
     flexDirection: 'row', alignItems: 'center', gap: 4,
-    backgroundColor: `${Colors.primary}15`, borderRadius: 4,
+    backgroundColor: `${Colors.primary}15`, borderRadius: 0,
     paddingHorizontal: 8, paddingVertical: 3,
   },
   verifiedText: { fontSize: 9, color: Colors.primary, fontWeight: '800', letterSpacing: 1 },

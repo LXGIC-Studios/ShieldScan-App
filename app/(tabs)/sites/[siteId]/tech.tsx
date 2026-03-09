@@ -190,7 +190,7 @@ const styles = StyleSheet.create({
   techName: { fontSize: 14, fontWeight: '700', color: Colors.foreground },
   outdatedBadge: {
     backgroundColor: `${Colors.yellow}15`, borderWidth: 2,
-    borderColor: `${Colors.yellow}40`, borderRadius: 4,
+    borderColor: `${Colors.yellow}40`, borderRadius: 0,
     paddingHorizontal: 6, paddingVertical: 2,
   },
   outdatedText: { fontSize: 8, color: Colors.yellow, fontWeight: '900', letterSpacing: 0.5 },
@@ -199,7 +199,7 @@ const styles = StyleSheet.create({
   techLatest: { fontSize: 10, color: Colors.muted },
   cveBadge: {
     flexDirection: 'row', alignItems: 'center', gap: 4,
-    backgroundColor: `${Colors.destructive}10`, borderRadius: 4,
+    backgroundColor: `${Colors.destructive}10`, borderRadius: 0,
     paddingHorizontal: 6, paddingVertical: 2,
   },
   cveText: { fontSize: 9, color: Colors.destructive, fontWeight: '800' },

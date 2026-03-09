@@ -22,8 +22,13 @@ export const getDashboardStats = () => api.get('/api/v1/dashboard/stats');
 export const getVulnerabilityTrends = () => api.get('/api/v1/dashboard/trends');
 
 // --- Sites ---
-export const getSites = (params?: { page?: number; limit?: number; search?: string }) =>
-  api.get('/api/v1/sites', { params });
+export const getSites = (params?: { page?: number; limit?: number; search?: string }) => {
+  const p: Record<string, unknown> = {};
+  if (params?.page) p.page = params.page;
+  if (params?.limit) p.per_page = params.limit;
+  if (params?.search) p.search = params.search;
+  return api.get('/api/v1/sites', { params: p });
+};
 export const getSite = (id: string) => api.get(`/api/v1/sites/${id}`);
 export const createSite = (data: { url: string; name: string; description?: string }) =>
   api.post('/api/v1/sites', data);
@@ -34,21 +39,36 @@ export const verifySite = (id: string) => api.post(`/api/v1/sites/${id}/verify`)
 
 // --- Scans ---
 export const triggerScan = (siteId: string, type = 'full') =>
-  api.post('/api/v1/scans', { site_id: siteId, type });
-export const getScanHistory = (siteId: string, params?: { page?: number; limit?: number }) =>
-  api.get(`/api/v1/sites/${siteId}/scans`, { params });
+  api.post(`/api/v1/scans/site/${siteId}`, { type });
+export const getScanHistory = (siteId: string, params?: { page?: number; limit?: number }) => {
+  const p: Record<string, unknown> = {};
+  if (params?.page) p.page = params.page;
+  if (params?.limit) p.per_page = params.limit;
+  return api.get(`/api/v1/scans/site/${siteId}`, { params: p });
+};
 export const getScanResult = (scanId: string) => api.get(`/api/v1/scans/${scanId}`);
 
 // --- Alerts ---
-export const getAlerts = (params?: Record<string, unknown>) =>
-  api.get('/api/v1/alerts', { params });
+export const getAlerts = (params?: Record<string, unknown>) => {
+  const p: Record<string, unknown> = {};
+  if (params?.page) p.page = params.page;
+  if (params?.limit) p.per_page = params.limit;
+  if (params?.status) p.status = params.status;
+  if (params?.severity) p.severity = params.severity;
+  if (params?.sort) p.sort = params.sort;
+  return api.get('/api/v1/alerts', { params: p });
+};
 export const getAlert = (id: string) => api.get(`/api/v1/alerts/${id}`);
 export const updateAlert = (id: string, data: Record<string, unknown>) =>
   api.patch(`/api/v1/alerts/${id}`, data);
 export const dismissAlert = (id: string) =>
   api.patch(`/api/v1/alerts/${id}`, { status: 'dismissed' });
-export const getSiteAlerts = (siteId: string, params?: Record<string, unknown>) =>
-  api.get(`/api/v1/sites/${siteId}/alerts`, { params });
+export const getSiteAlerts = (siteId: string, params?: Record<string, unknown>) => {
+  const p: Record<string, unknown> = {};
+  if (params?.limit) p.per_page = params.limit;
+  if (params?.sort) p.sort = params.sort;
+  return api.get(`/api/v1/sites/${siteId}/alerts`, { params: p });
+};
 
 // --- Tech Stack ---
 export const getSiteTech = (siteId: string) =>
@@ -91,7 +111,7 @@ export const createApiKey = (data: { name: string; permissions: string[] }) =>
 export const deleteApiKey = (id: string) => api.delete(`/api/v1/api-keys/${id}`);
 
 // --- Billing ---
-export const getBilling = () => api.get('/api/v1/billing');
+export const getBilling = () => api.get('/api/v1/billing/status');
 export const createCheckout = (plan: string) =>
   api.post('/api/v1/billing/checkout', { plan });
 export const getBillingPortal = () => api.post('/api/v1/billing/portal');

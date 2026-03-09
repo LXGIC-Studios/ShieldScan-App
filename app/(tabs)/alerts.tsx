@@ -259,7 +259,7 @@ const styles = StyleSheet.create({
   sevFilterRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginBottom: 16 },
   sevChip: {
     flexDirection: 'row', alignItems: 'center', gap: 4,
-    borderWidth: 2, borderColor: Colors.border, borderRadius: 6,
+    borderWidth: 2, borderColor: Colors.border, borderRadius: 0,
     paddingHorizontal: 10, paddingVertical: 6,
   },
   sevDot: { width: 6, height: 6, borderRadius: 3 },
@@ -272,7 +272,7 @@ const styles = StyleSheet.create({
     borderRadius: 0, padding: 10, marginBottom: 12,
   },
   bulkCount: { fontSize: 10, color: Colors.primary, fontWeight: '800', letterSpacing: 1, flex: 1 },
-  bulkBtn: { borderWidth: 2, borderColor: Colors.border, borderRadius: 4, paddingHorizontal: 10, paddingVertical: 4 },
+  bulkBtn: { borderWidth: 2, borderColor: Colors.border, borderRadius: 0, paddingHorizontal: 10, paddingVertical: 4 },
   bulkBtnText: { fontSize: 10, color: Colors.yellow, fontWeight: '800', letterSpacing: 1 },
 
   // Alert card
@@ -284,9 +284,9 @@ const styles = StyleSheet.create({
   alertCardSelected: { borderColor: Colors.primary, backgroundColor: `${Colors.primary}08` },
   sevBarLeft: { width: 4, alignSelf: 'stretch', borderRadius: 2 },
   alertCardHeader: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 6 },
-  severityBadge: { borderWidth: 2, borderRadius: 4, paddingHorizontal: 8, paddingVertical: 2 },
+  severityBadge: { borderWidth: 2, borderRadius: 0, paddingHorizontal: 8, paddingVertical: 2 },
   severityText: { fontSize: 9, fontWeight: '900', letterSpacing: 0.5 },
-  statusBadge: { borderWidth: 2, borderRadius: 4, paddingHorizontal: 6, paddingVertical: 2 },
+  statusBadge: { borderWidth: 2, borderRadius: 0, paddingHorizontal: 6, paddingVertical: 2 },
   statusText: { fontSize: 8, fontWeight: '800', letterSpacing: 0.5 },
   alertTitle: { fontSize: 14, fontWeight: '700', color: Colors.foreground, marginBottom: 2 },
   alertDesc: { fontSize: 12, color: Colors.muted, lineHeight: 16, marginBottom: 6 },
@@ -305,13 +305,13 @@ const styles = StyleSheet.create({
   },
   emptyTitle: { fontSize: 14, fontWeight: '900', color: Colors.foreground, marginTop: 12, letterSpacing: 2 },
   emptySubtitle: { fontSize: 12, color: Colors.muted, marginTop: 4 },
-  retryBtn: { marginTop: 12, borderWidth: 2, borderColor: Colors.destructive, borderRadius: 6, paddingHorizontal: 20, paddingVertical: 8 },
+  retryBtn: { marginTop: 12, borderWidth: 2, borderColor: Colors.destructive, borderRadius: 0, paddingHorizontal: 20, paddingVertical: 8 },
   retryText: { color: Colors.destructive, fontWeight: '800', letterSpacing: 2, fontSize: 11 },
 
   // Pagination
   pagination: { flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: 16, marginTop: 16 },
   pageBtn: {
-    borderWidth: 2, borderColor: Colors.primary, borderRadius: 6,
+    borderWidth: 2, borderColor: Colors.primary, borderRadius: 0,
     paddingHorizontal: 14, paddingVertical: 8,
   },
   pageBtnDisabled: { opacity: 0.3 },

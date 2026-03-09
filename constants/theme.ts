@@ -73,6 +73,18 @@ export const Fonts = {
   monoBold: 'JetBrainsMono-Bold',
 };
 
+// placeholder constant (used in legacy login import)
+export const R = 0;
+
+export function getScoreGrade(score: number): string {
+  if (score >= 90) return 'A+';
+  if (score >= 80) return 'A';
+  if (score >= 70) return 'B';
+  if (score >= 60) return 'C';
+  if (score >= 50) return 'D';
+  return 'F';
+}
+
 export function getScoreColor(score: number): string {
   if (score >= 80) return Colors.scoreGood;
   if (score >= 50) return Colors.scoreWarning;

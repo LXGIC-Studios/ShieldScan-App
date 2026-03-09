@@ -206,11 +206,11 @@ const styles = StyleSheet.create({
   reportActions: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   statusBadge: {
     flexDirection: 'row', alignItems: 'center', gap: 4,
-    borderWidth: 2, borderRadius: 4, paddingHorizontal: 8, paddingVertical: 3,
+    borderWidth: 2, borderRadius: 0, paddingHorizontal: 8, paddingVertical: 3,
   },
   statusText: { fontSize: 9, fontWeight: '800', letterSpacing: 0.5 },
   downloadBtn: {
-    borderWidth: 2, borderColor: `${Colors.primary}40`, borderRadius: 6,
+    borderWidth: 2, borderColor: `${Colors.primary}40`, borderRadius: 0,
     padding: 8,
   },
 

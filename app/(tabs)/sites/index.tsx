@@ -39,8 +39,12 @@ export default function SitesScreen() {
       setError(false);
       const res = await getSites({ page, limit: 20, search: search || undefined });
       const d = res.data;
-      setSites(d?.data || d?.sites || d || []);
-      if (d?.pagination) {
+      // API returns {data: [...sites], meta: {total}} 
+      const sitesList = d?.data || d?.sites || d || [];
+      setSites(Array.isArray(sitesList) ? sitesList : []);
+      if (d?.meta?.total) {
+        setTotalPages(Math.ceil(d.meta.total / 20) || 1);
+      } else if (d?.pagination) {
         setTotalPages(d.pagination.total_pages || 1);
       }
     } catch {
@@ -294,11 +298,11 @@ const styles = StyleSheet.create({
   siteCardBottom: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 12 },
   scanBtn: {
     backgroundColor: `${Colors.primary}15`, borderWidth: 2,
-    borderColor: `${Colors.primary}40`, borderRadius: 6,
+    borderColor: `${Colors.primary}40`, borderRadius: 0,
     paddingHorizontal: 14, paddingVertical: 7,
   },
   scanBtnText: { color: Colors.primary, fontSize: 11, fontWeight: '800', letterSpacing: 1 },
-  alertCountBadge: { backgroundColor: `${Colors.destructive}15`, borderRadius: 6, paddingHorizontal: 10, paddingVertical: 4 },
+  alertCountBadge: { backgroundColor: `${Colors.destructive}15`, borderRadius: 0, paddingHorizontal: 10, paddingVertical: 4 },
   alertCountText: { color: Colors.destructive, fontSize: 10, fontWeight: '800', letterSpacing: 1 },
 
   // Grid
@@ -318,7 +322,7 @@ const styles = StyleSheet.create({
   gridUrl: { fontSize: 10, color: Colors.muted, marginTop: 2, textAlign: 'center' },
   verifiedBadge: {
     flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 8,
-    backgroundColor: `${Colors.primary}15`, borderRadius: 4,
+    backgroundColor: `${Colors.primary}15`, borderRadius: 0,
     paddingHorizontal: 8, paddingVertical: 3,
   },
   verifiedText: { fontSize: 9, color: Colors.primary, fontWeight: '800', letterSpacing: 1 },
@@ -326,7 +330,7 @@ const styles = StyleSheet.create({
   // Pagination
   pagination: { flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: 16, marginTop: 16 },
   pageBtn: {
-    borderWidth: 2, borderColor: Colors.primary, borderRadius: 6,
+    borderWidth: 2, borderColor: Colors.primary, borderRadius: 0,
     paddingHorizontal: 14, paddingVertical: 8,
   },
   pageBtnDisabled: { opacity: 0.3 },
@@ -345,6 +349,6 @@ const styles = StyleSheet.create({
     alignItems: 'center', gap: 6, paddingHorizontal: 20, paddingVertical: 12, marginTop: 16,
   },
   emptyBtnText: { color: '#000', fontWeight: '900', fontSize: 12, letterSpacing: 1 },
-  retryBtn: { marginTop: 12, borderWidth: 2, borderColor: Colors.destructive, borderRadius: 6, paddingHorizontal: 20, paddingVertical: 8 },
+  retryBtn: { marginTop: 12, borderWidth: 2, borderColor: Colors.destructive, borderRadius: 0, paddingHorizontal: 20, paddingVertical: 8 },
   retryText: { color: Colors.destructive, fontWeight: '800', letterSpacing: 2, fontSize: 11 },
 });

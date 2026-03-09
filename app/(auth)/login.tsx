@@ -6,7 +6,7 @@ import {
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Shield, Eye, EyeOff } from 'lucide-react-native';
-import { Colors, R } from '../../constants/theme';
+import { Colors } from '../../constants/theme';
 import { useAuth } from '../../lib/auth';
 
 export default function LoginScreen() {
@@ -74,7 +74,7 @@ export default function LoginScreen() {
           value={email}
           onChangeText={setEmail}
           placeholder="you@example.com"
-          placeholderTextColor={Colors.placeholder}
+          placeholderTextColor={Colors.mutedForeground}
           keyboardType="email-address"
           autoCapitalize="none"
           autoCorrect={false}
@@ -91,11 +91,11 @@ export default function LoginScreen() {
             value={password}
             onChangeText={setPassword}
             placeholder="Enter your password"
-            placeholderTextColor={Colors.placeholder}
+            placeholderTextColor={Colors.mutedForeground}
             secureTextEntry={!showPassword}
           />
           <TouchableOpacity style={s.eyeBtn} onPress={() => setShowPassword(!showPassword)}>
-            {showPassword ? <EyeOff size={20} color={Colors.muted} /> : <Eye size={20} color={Colors.muted} />}
+            {showPassword ? <EyeOff size={20} color={Colors.mutedForeground} /> : <Eye size={20} color={Colors.mutedForeground} />}
           </TouchableOpacity>
         </View>
 
@@ -127,30 +127,30 @@ const s = StyleSheet.create({
   logoText: { fontSize: 22, fontWeight: '600', color: Colors.foreground },
 
   heading: { fontSize: 36, fontWeight: '700', color: Colors.foreground },
-  subheading: { fontSize: 15, color: Colors.secondary, marginTop: 6 },
+  subheading: { fontSize: 15, color: Colors.mutedForeground, marginTop: 6 },
 
   oauthBtn: {
-    borderWidth: 1, borderColor: Colors.border, borderRadius: 10,
+    borderWidth: 1, borderColor: Colors.border, borderRadius: 0,
     height: 52, alignItems: 'center', justifyContent: 'center',
   },
   oauthText: { color: Colors.foreground, fontSize: 15 },
 
   divider: { flexDirection: 'row', alignItems: 'center', marginVertical: 32 },
   dividerLine: { flex: 1, height: 1, backgroundColor: Colors.border },
-  dividerText: { color: Colors.muted, fontSize: 12, marginHorizontal: 12 },
+  dividerText: { color: Colors.mutedForeground, fontSize: 12, marginHorizontal: 12 },
 
   errorBox: {
     backgroundColor: 'rgba(255,0,60,0.08)', borderWidth: 1,
-    borderColor: 'rgba(255,0,60,0.2)', borderRadius: 10, padding: 12, marginBottom: 16,
+    borderColor: 'rgba(255,0,60,0.2)', borderRadius: 0, padding: 12, marginBottom: 16,
   },
   errorText: { color: Colors.destructive, fontSize: 14, textAlign: 'center' },
 
   label: { fontSize: 14, fontWeight: '500', color: Colors.foreground, marginBottom: 8 },
   passwordLabelRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 22, marginBottom: 8 },
-  forgot: { fontSize: 14, color: Colors.secondary },
+  forgot: { fontSize: 14, color: Colors.mutedForeground },
 
   input: {
-    borderWidth: 1, borderColor: Colors.border, borderRadius: 10,
+    borderWidth: 1, borderColor: Colors.border, borderRadius: 0,
     color: Colors.foreground, fontSize: 15, paddingHorizontal: 16,
     height: 52, backgroundColor: Colors.background, marginBottom: 0,
   },
@@ -158,11 +158,11 @@ const s = StyleSheet.create({
   eyeBtn: { position: 'absolute', right: 14, top: 0, bottom: 0, justifyContent: 'center' },
 
   primaryBtn: {
-    backgroundColor: Colors.primary, borderRadius: 10, height: 52,
+    backgroundColor: Colors.primary, borderRadius: 0, height: 52,
     alignItems: 'center', justifyContent: 'center', marginTop: 32,
   },
   primaryBtnText: { color: Colors.primaryForeground, fontSize: 16, fontWeight: '600' },
 
-  footerText: { color: Colors.secondary, fontSize: 14, textAlign: 'center', marginTop: 28 },
+  footerText: { color: Colors.mutedForeground, fontSize: 14, textAlign: 'center', marginTop: 28 },
   footerLink: { color: Colors.foreground, fontWeight: '600' },
 });
