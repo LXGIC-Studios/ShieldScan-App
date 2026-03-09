@@ -7,13 +7,17 @@
     "icon": "./assets/icon.png",
     "scheme": "shieldscan",
     "userInterfaceStyle": "dark",
+    "owner": "lxgic-studios",
     "splash": {
       "backgroundColor": "#050505"
     },
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.lxgic.shieldscan",
-      "requireFullScreen": true
+      "requireFullScreen": true,
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
       "package": "com.lxgic.shieldscan",
@@ -21,9 +25,21 @@
         "backgroundColor": "#050505"
       }
     },
+    "extra": {
+      "eas": {
+        "projectId": "fa63669e-5eef-4fd9-9683-a6128e966c2a"
+      },
+      "router": {}
+    },
     "plugins": [
       "expo-router",
       "expo-font"
-    ]
+    ],
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/fa63669e-5eef-4fd9-9683-a6128e966c2a"
+    }
   }
 }
