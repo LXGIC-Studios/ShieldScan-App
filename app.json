@@ -8,7 +8,7 @@
     "scheme": "shieldscan",
     "userInterfaceStyle": "dark",
     "splash": {
-      "backgroundColor": "#0A0F1C"
+      "backgroundColor": "#050505"
     },
     "ios": {
       "supportsTablet": true,
@@ -18,7 +18,7 @@
     "android": {
       "package": "com.lxgic.shieldscan",
       "adaptiveIcon": {
-        "backgroundColor": "#0A0F1C"
+        "backgroundColor": "#050505"
       }
     },
     "plugins": [

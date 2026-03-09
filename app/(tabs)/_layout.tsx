@@ -1,5 +1,6 @@
 import { Tabs } from 'expo-router';
-import { Colors } from '../../constants/theme';
+import { LayoutDashboard, Globe, AlertTriangle, FileText, Settings } from 'lucide-react-native';
+import { Colors, Fonts } from '../../constants/theme';
 
 export default function TabsLayout() {
   return (
@@ -17,17 +18,18 @@ export default function TabsLayout() {
         tabBarActiveTintColor: Colors.primary,
         tabBarInactiveTintColor: '#404040',
         tabBarLabelStyle: {
-          fontSize: 11,
-          fontWeight: '600',
+          fontSize: 10,
+          fontFamily: Fonts.displayMedium,
+          letterSpacing: 0.5,
           marginTop: 2,
         },
       }}
     >
-      <Tabs.Screen name="index" options={{ title: 'Dashboard' }} />
-      <Tabs.Screen name="sites" options={{ title: 'Sites' }} />
-      <Tabs.Screen name="alerts" options={{ title: 'Alerts' }} />
-      <Tabs.Screen name="reports" options={{ title: 'Reports' }} />
-      <Tabs.Screen name="settings" options={{ title: 'Settings' }} />
+      <Tabs.Screen name="index" options={{ title: 'Dashboard', tabBarIcon: ({ color, size }) => <LayoutDashboard size={size} color={color} /> }} />
+      <Tabs.Screen name="sites" options={{ title: 'Sites', tabBarIcon: ({ color, size }) => <Globe size={size} color={color} /> }} />
+      <Tabs.Screen name="alerts" options={{ title: 'Alerts', tabBarIcon: ({ color, size }) => <AlertTriangle size={size} color={color} /> }} />
+      <Tabs.Screen name="reports" options={{ title: 'Reports', tabBarIcon: ({ color, size }) => <FileText size={size} color={color} /> }} />
+      <Tabs.Screen name="settings" options={{ title: 'Settings', tabBarIcon: ({ color, size }) => <Settings size={size} color={color} /> }} />
     </Tabs>
   );
 }
